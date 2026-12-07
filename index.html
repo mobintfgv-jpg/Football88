@@ -1,1 +1,1289 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOOTBALL 88</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#07130f;color:white;
+  font-family:Tahoma,Arial,sans-serif
+}
+header{
+  background:#10251c;text-align:center;padding:22px;
+  border-bottom:2px solid #21c477
+}
+header h1{color:#21c477;margin:0;font-size:30px}
+header p{color:#c4d6cc}
+.container{max-width:1250px;margin:auto;padding:16px}
+.hero{
+  background:linear-gradient(120deg,#174b31,#07130f);
+  border:1px solid #28734b;border-radius:16px;
+  padding:22px;margin-bottom:20px
+}
+.hero h2,.title{color:#35df91}
+.leagues{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px
+}
+button{
+  cursor:pointer;font-family:inherit;border:0
+}
+.league-btn,.tab-btn,.filter-btn{
+  background:#153526;color:white;padding:12px;
+  border-radius:9px;border:1px solid #28583f
+}
+.active{background:#20a965!important;color:#06170e!important;font-weight:bold}
+.panel{
+  background:#10251c;border:1px solid #244c37;
+  border-radius:14px;padding:15px;margin-top:18px
+}
+.tabs,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input{
+  width:100%;padding:12px;border-radius:8px;
+  border:1px solid #326548;background:#071a11;
+  color:white;font-family:inherit;margin:8px 0
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th,td{
+  padding:10px;text-align:center;
+  border-bottom:1px solid #294536;white-space:nowrap
+}
+th{background:#19452f;color:#8effc1}
+tr:hover{background:#183728}
+.news-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px
+}
+.news-card{
+  background:#153326;border:1px solid #28583f;
+  padding:15px;border-radius:12px
+}
+.news-card h3{color:#55e89d;font-size:16px}
+.news-card p{color:#d0dfd6;line-height:1.9;font-size:14px}
+.small{font-size:12px;color:#9cb9a7}
+.empty{text-align:center;padding:25px;color:#a9c5b4}
+footer{
+  text-align:center;padding:25px;color:#8ba998;
+  margin-top:30px;border-top:1px solid #244c37
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚽ FOOTBALL 88</h1>
+  <p>جدول لیگ‌ها | آمار بازیکنان | اخبار فوتبال</p>
+</header>
+
+<div class="container">
+
+<section class="hero">
+  <h2>به FOOTBALL 88 خوش آمدید</h2>
+  <p>جدول رده‌بندی و آمار فوتبال ۹ لیگ معتبر جهان را دنبال کنید.</p>
+  <p class="small">تاریخ مبنای اطلاعات: ۷ دسامبر ۲۰۲۶</p>
+</section>
+
+<h2 class="title">🏆 انتخاب لیگ</h2>
+<div class="leagues" id="leagueButtons"></div>
+
+<section class="panel">
+  <h2 id="leagueTitle" class="title">جدول لیگ</h2>
+  <p class="small" id="leagueSource"></p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="table">جدول لیگ</button>
+    <button class="tab-btn" data-tab="scorers">گلزنان</button>
+    <button class="tab-btn" data-tab="assists">پاس گل</button>
+    <button class="tab-btn" data-tab="keepers">دروازه‌بان‌ها</button>
+    <button class="tab-btn" data-tab="yellow">کارت زرد</button>
+    <button class="tab-btn" data-tab="red">کارت قرمز</button>
+  </div>
+
+  <input id="tableSearch" placeholder="جست‌وجوی تیم یا بازیکن...">
+  <div class="table-wrap" id="tableContent"></div>
+</section>
+
+<section class="panel">
+  <h2 class="title">📰 اخبار و مطالب فوتبالی</h2>
+  <input id="newsSearch" placeholder="جست‌وجوی اخبار...">
+  <div class="filters" id="newsFilters"></div>
+  <div class="news-grid" id="newsContainer"></div>
+  <button class="tab-btn" id="moreNews">مطالب بیشتر</button>
+</section>
+
+</div>
+
+<footer>
+  FOOTBALL 88 © 2026
+  <br>
+  <span class="small">وب‌سایت فوتبال</span>
+</footer>
+
+<script>
+
+/* -------------------------
+   لیگ‌ها
+-------------------------- */
+
+const leagues=[
+{id:"epl",name:"لیگ برتر انگلیس"},
+{id:"laliga",name:"لالیگا اسپانیا"},
+{id:"bundesliga",name:"بوندسلیگا آلمان"},
+{id:"seriea",name:"سری آ ایتالیا"},
+{id:"ligue1",name:"لیگ یک فرانسه"},
+{id:"iran",name:"لیگ برتر ایران"},
+{id:"saudi",name:"لیگ عربستان"},
+{id:"mls",name:"لیگ آمریکا MLS"},
+{id:"portugal",name:"لیگ پرتغال"}
+];
+
+/*
+ساختار هر ردیف:
+[نام تیم، بازی، برد، مساوی، باخت، گل زده، گل خورده، امتیاز]
+*/
+
+const tables={
+
+/* انگلیس */
+epl:[
+["Arsenal",14,9,4,1,21,11,31],
+["Manchester City",14,8,3,3,27,17,27],
+["Liverpool",14,7,4,3,21,15,25],
+["Brighton",14,7,3,4,26,10,24],
+["Leeds United",14,6,5,3,19,12,23],
+["Brentford",14,5,7,2,26,13,22],
+["Chelsea",14,7,1,6,27,24,22],
+["Bournemouth",14,6,4,4,20,17,22],
+["Hull City",14,5,6,3,19,14,21],
+["Tottenham",14,5,5,4,16,13,20],
+["Aston Villa",14,4,7,3,21,23,19],
+["Newcastle",14,5,4,5,18,20,19],
+["Everton",14,4,6,4,16,19,18],
+["Coventry",14,5,0,9,16,27,15],
+["Nottingham Forest",14,3,5,6,13,18,14],
+["Fulham",14,2,7,5,15,18,13],
+["Ipswich",14,3,3,8,18,28,12],
+["Sunderland",14,3,3,8,10,21,12],
+["Manchester United",14,2,5,7,18,30,11],
+["Crystal Palace",14,2,2,10,18,35,8]
+],
+
+/* اسپانیا */
+laliga:[
+["Barcelona",16,15,0,1,62,18,45],
+["Real Madrid",15,12,0,3,38,13,36],
+["Atletico Madrid",15,11,1,3,30,14,34],
+["Real Betis",14,8,3,3,21,17,27],
+["Sevilla",14,6,4,4,22,22,22],
+["Real Sociedad",16,7,1,8,26,34,22],
+["Villarreal",15,6,3,6,24,20,21],
+["Alaves",15,5,5,5,22,21,20],
+["Racing Santander",15,6,2,7,24,35,20],
+["Athletic Bilbao",13,5,4,4,19,15,19],
+["Osasuna",15,5,4,6,15,24,19],
+["Deportivo",15,4,6,5,19,23,18],
+["Rayo Vallecano",14,5,3,6,18,23,18],
+["Espanyol",15,4,5,6,16,16,17],
+["Celta Vigo",15,2,7,6,13,18,13],
+["Valencia",14,3,4,7,10,21,13],
+["Getafe",14,3,4,7,8,21,13],
+["Levante",15,2,6,7,19,27,12],
+["Elche",15,2,5,8,17,25,11],
+["Malaga",14,0,5,9,12,28,5]
+],
+
+/* آلمان */
+bundesliga:[
+["Borussia Dortmund",12,8,3,1,19,9,27],
+["Bayern Munich",12,7,5,0,31,10,26],
+["Bayer Leverkusen",12,8,1,3,29,19,25],
+["Freiburg",12,7,3,2,24,13,24],
+["RB Leipzig",12,7,1,4,35,19,22],
+["Werder Bremen",12,5,4,3,25,20,19],
+["Eintracht Frankfurt",12,5,4,3,20,23,19],
+["Augsburg",12,5,3,4,29,21,18],
+["Mainz",12,5,1,6,24,24,16],
+["Elversberg",12,5,1,6,22,26,16],
+["Hamburger SV",12,5,1,6,12,25,16],
+["Stuttgart",12,4,2,6,19,22,14],
+["FC Koln",12,3,4,5,16,17,13],
+["Paderborn",12,3,4,5,16,17,13],
+["Hoffenheim",12,4,1,7,17,23,13],
+["Schalke",12,1,4,7,6,20,7],
+["Union Berlin",12,1,4,7,10,30,7],
+["Borussia Monchengladbach",12,1,2,9,16,32,5]
+],
+
+/* ایتالیا */
+seriea:[
+["Lazio",14,11,3,0,32,12,36],
+["Roma",14,10,3,1,40,12,33],
+["Inter",14,10,3,1,40,21,33],
+["Milan",14,9,4,1,29,14,31],
+["Como",14,9,2,3,23,12,29],
+["Frosinone",14,7,3,4,32,24,24],
+["Juventus",14,7,3,4,23,15,24],
+["Bologna",14,6,4,4,18,15,22],
+["Napoli",14,5,4,5,19,15,19],
+["Atalanta",14,5,4,5,25,27,19],
+["Genoa",14,5,2,7,15,22,17],
+["Cagliari",13,5,1,7,10,18,16],
+["Torino",14,4,3,7,18,22,15],
+["Monza",14,4,1,9,22,29,13],
+["Lecce",14,4,1,9,14,27,13],
+["Fiorentina",13,2,3,8,17,29,9],
+["Sassuolo",13,2,3,8,16,31,9],
+["Parma",14,2,3,9,10,25,9],
+["Udinese",14,2,3,9,14,30,9],
+["Venezia",13,2,1,10,8,25,7]
+],
+
+/* فرانسه */
+ligue1:[
+["Paris Saint-Germain",13,10,2,1,29,12,32],
+["Marseille",13,8,0,5,27,17,24],
+["Paris FC",13,7,3,3,21,11,24],
+["Lyon",13,7,2,4,19,13,23],
+["Monaco",13,6,5,2,19,14,23],
+["Lille",13,6,4,3,16,11,22],
+["Brest",13,6,3,4,23,16,21],
+["Nice",13,6,2,5,21,17,20],
+["Rennes",13,6,2,5,28,28,20],
+["Lorient",13,5,4,4,12,11,19],
+["Lens",13,5,2,6,23,19,17],
+["Toulouse",13,4,5,4,19,19,17],
+["Le Mans",13,3,6,4,17,22,15],
+["Strasbourg",13,4,1,8,21,26,13],
+["Auxerre",13,3,3,7,15,28,12],
+["Troyes",13,3,2,8,12,24,11],
+["Angers",13,2,2,9,12,30,8],
+["Le Havre",13,1,2,10,12,28,5]
+],
+
+/* ایران - اطلاعات جدول از منبع جایگزین فوتبالی */
+iran:[
+["سپاهان",15,9,3,3,31,13,30],
+["پرسپولیس",15,9,3,3,27,9,30],
+["استقلال",13,7,6,0,17,6,27],
+["فولاد",15,6,8,1,14,8,26],
+["تراکتور",12,7,3,2,14,4,24],
+["آلومینیوم اراک",15,4,8,3,14,11,20],
+["فجر سپاسی",14,4,8,2,16,17,20],
+["گل‌گهر",14,5,4,5,14,12,19],
+["چادرملو",15,4,7,4,15,22,19],
+["خیبر خرم‌آباد",14,4,6,4,15,15,18],
+["ذوب‌آهن",15,3,7,5,12,12,16],
+["نساجی",15,3,7,5,13,16,16],
+["پیکان",15,3,7,5,12,16,16],
+["استقلال خوزستان",15,3,6,6,13,20,15],
+["صنعت نفت آبادان",14,3,5,6,8,17,14],
+["شمس‌آذر",14,2,4,8,9,18,10],
+["ملوان",14,2,3,9,11,23,9],
+["مس شهربابک",14,0,7,7,10,26,7]
+],
+
+/* عربستان */
+saudi:[
+["Al-Hilal",13,12,0,1,0,0,36],
+["Al-Nassr",14,11,1,2,0,0,34],
+["Al-Qadisiyah",14,10,1,3,0,0,31],
+["Al-Ahli",14,10,0,4,0,0,30],
+["Al-Ittihad",13,8,4,1,0,0,28],
+["NEOM",14,7,1,6,0,0,22],
+["Al-Shabab",13,5,5,3,0,0,20],
+["Al-Ettifaq",14,5,4,5,0,0,19],
+["Al-Kholood",13,5,3,5,0,0,18],
+["Al-Khaleej",14,3,7,4,0,0,16],
+["Al-Diriyah",14,4,4,6,0,0,16],
+["Al-Fayha",14,3,5,6,0,0,14],
+["Al-Hazm",14,3,4,7,0,0,13],
+["Al-Riyadh",13,3,3,7,0,0,12],
+["Al-Faisaly",14,2,5,7,0,0,11],
+["Al-Fateh",14,2,3,9,0,0,9],
+["Al-Taawoun",14,1,5,8,0,0,8],
+["Abha",13,0,3,10,0,0,3]
+],
+
+/* آمریکا */
+mls:[],
+
+/* پرتغال */
+portugal:[
+["FC Porto",13,12,1,0,31,7,37],
+["Benfica",13,11,1,1,38,10,34],
+["Sporting CP",13,8,3,2,27,15,27],
+["Santa Clara",13,7,4,2,20,10,25],
+["Gil Vicente",13,6,3,4,14,10,21],
+["Braga",13,6,3,4,17,14,21],
+["Arouca",13,6,3,4,15,11,21],
+["Academico Viseu",13,6,2,5,17,18,20],
+["Famalicao",13,4,4,5,18,19,16],
+["Alverca",12,4,3,5,16,16,15],
+["Moreirense",12,4,2,6,13,20,14],
+["Estrela",13,3,5,5,19,23,14],
+["Nacional",13,4,1,8,13,24,13],
+["Vitoria Guimaraes",13,2,5,6,12,13,11],
+["Casa Pia",13,2,4,7,9,23,10],
+["Rio Ave",13,2,3,8,11,26,9],
+["Maritimo",12,2,2,8,12,26,8],
+["Estoril",12,0,3,9,6,23,3]
+]
+
+};
+
+/* -------------------------
+   منبع جدول‌ها
+-------------------------- */
+
+const sources={
+epl:"منبع: FPL Dave و داده‌های جدول لیگ برتر - بررسی ۷ دسامبر ۲۰۲۶",
+laliga:"منبع: وب‌سایت رسمی لالیگا",
+bundesliga:"منبع: وب‌سایت رسمی بوندسلیگا",
+seriea:"منبع: وب‌سایت رسمی سری آ",
+ligue1:"منبع: داده‌های جدول فصل ۲۰۲۶/۲۷",
+iran:"منبع جایگزین: Footballitarin؛ جدول مستقیماً از فوتبالی تأیید نشده است",
+saudi:"منبع: Goltiki / API-Football",
+mls:"جدول کامل MLS هنوز ثبت نشده است",
+portugal:"منبع: EventGlobe / ESPN"
+};
+
+/* -------------------------
+   آمار بازیکنان
+-------------------------- */
+
+const stats={};
+
+leagues.forEach(l=>{
+  stats[l.id]={
+    scorers:[],
+    assists:[],
+    keepers:[],
+    yellow:[],
+    red:[]
+  };
+});
+
+/* -------------------------
+   مطالب سایت
+-------------------------- */
+
+const categories=[
+"همه","انگلیس","اسپانیا","آلمان","ایتالیا",
+"فرانسه","ایران","عربستان","آمریکا","پرتغال","تحلیلی"
+];
+
+const articles=[
+["تحلیلی","چرا فوتبال جذاب است؟","فوتبال ترکیبی از مهارت، تاکتیک، سرعت تصمیم‌گیری و کار گروهی است."],
+["انگلیس","آشنایی با لیگ برتر انگلیس","لیگ برتر انگلیس یکی از رقابت‌های شناخته‌شده فوتبال باشگاهی است."],
+["اسپانیا","سبک فوتبال اسپانیا","تیم‌های اسپانیایی معمولاً به حفظ توپ و بازی ترکیبی توجه دارند."],
+["آلمان","ویژگی فوتبال آلمان","نظم تاکتیکی و پرسینگ از ویژگی‌های مهم فوتبال آلمان هستند."],
+["ایتالیا","هنر دفاع در فوتبال ایتالیا","سازمان دفاعی و مدیریت فضا در فوتبال ایتالیا اهمیت زیادی دارد."],
+["فرانسه","استعدادهای فوتبال فرانسه","فوتبال فرانسه بازیکنان زیادی را به سطح اول فوتبال معرفی کرده است."],
+["ایران","فوتبال باشگاهی ایران","رقابت‌های باشگاهی ایران طرفداران زیادی در شهرهای مختلف دارد."],
+["عربستان","رشد فوتبال عربستان","لیگ عربستان در سال‌های اخیر توجه زیادی به خود جلب کرده است."],
+["آمریکا","ساختار لیگ MLS","لیگ MLS ساختاری متفاوت از بسیاری از لیگ‌های اروپایی دارد."],
+["پرتغال","فوتبال پرتغال","باشگاه‌های پرتغالی در پرورش استعدادهای جوان نقش مهمی دارند."],
+["تحلیلی","نقش هافبک در فوتبال","هافبک‌ها در انتقال توپ از دفاع به حمله نقش کلیدی دارند."],
+["تحلیلی","اهمیت پرسینگ","پرسینگ هماهنگ می‌تواند زمان تصمیم‌گیری حریف را محدود کند."],
+["تحلیلی","وظایف مدافع میانی","مدافع میانی باید پوشش دفاعی و جای‌گیری را مدیریت کند."],
+["تحلیلی","چرا عرض زمین مهم است؟","استفاده از عرض زمین می‌تواند فضای بیشتری برای حمله ایجاد کند."],
+["تحلیلی","ضربات ایستگاهی","کرنر و ضربه آزاد فرصت‌هایی برای ایجاد موقعیت گل هستند."],
+["تحلیلی","اهمیت دروازه‌بان","دروازه‌بان علاوه بر مهار توپ در سازمان‌دهی دفاع نقش دارد."],
+["تحلیلی","فوتبال مالکانه","در فوتبال مالکانه تیم تلاش می‌کند با گردش توپ جریان بازی را کنترل کند."],
+["تحلیلی","ضدحمله چیست؟","ضدحمله حمله‌ای سریع پس از به‌دست‌آوردن توپ است."],
+["تحلیلی","نقش کاپیتان","کاپیتان در هماهنگی و ارتباط میان بازیکنان اهمیت دارد."],
+["تحلیلی","آمادگی بدنی در فوتبال","استقامت، سرعت و توان بازیابی برای بازیکنان فوتبال مهم هستند."]
+];
+
+const news=[];
+for(let i=0;i<98;i++){
+  const a=articles[i%articles.length];
+  news.push({
+    category:a[0],
+    title:a[1],
+    text:a[2],
+    number:i+1
+  });
+}
+
+/* -------------------------
+   وضعیت برنامه
+-------------------------- */
+
+let currentLeague="epl";
+let currentTab="table";
+let newsFilter="همه";
+let newsLimit=12;
+
+const tabNames={
+table:"جدول لیگ",
+scorers:"گلزنان",
+assists:"پاس گل",
+keepers:"دروازه‌بان‌ها",
+yellow:"کارت زرد",
+red:"کارت قرمز"
+};
+
+/* -------------------------
+   انتخاب لیگ
+-------------------------- */
+
+function renderLeagues(){
+  const box=document.getElementById("leagueButtons");
+  box.innerHTML="";
+
+  leagues.forEach(l=>{
+    const b=document.createElement("button");
+    b.className="league-btn";
+    b.textContent=l.name;
+
+    if(l.id===currentLeague)b.classList.add("active");
+
+    b.onclick=()=>{
+      currentLeague=l.id;
+      document.getElementById("tableSearch").value="";
+      renderLeagues();
+      renderTable();
+    };
+
+    box.appendChild(b);
+  });
+}
+
+/* -------------------------
+   نمایش جدول
+-------------------------- */
+
+function renderTable(){
+  const box=document.getElementById("tableContent");
+  const league=leagues.find(l=>l.id===currentLeague);
+  const search=document.getElementById("tableSearch").value.trim().toLowerCase();
+
+  document.getElementById("leagueTitle").textContent=league.name;
+  document.getElementById("leagueSource").textContent=sources[currentLeague];
+
+  if(currentTab==="table"){
+    const rows=tables[currentLeague]||[];
+
+    if(!rows.length){
+      box.innerHTML='<div class="empty">اطلاعات جدول این لیگ هنوز ثبت نشده است.</div>';
+      return;
+    }
+
+    const filtered=rows.filter(r=>r[0].toLowerCase().includes(search));
+
+    box.innerHTML=`
+      <table>
+      <thead>
+      <tr>
+        <th>رتبه</th><th>تیم</th><th>بازی</th>
+        <th>برد</th><th>مساوی</th><th>باخت</th>
+        <th>گل زده</th><th>گل خورده</th>
+        <th>تفاضل</th><th>امتیاز</th>
+      </tr>
+      </thead>
+      <tbody>
+      ${filtered.map((r,i)=>`
+        <tr>
+          <td>${rows.indexOf(r)+1}</td>
+          <td>${r[0]}</td>
+          <td>${r[1]}</td>
+          <td>${r[2]}</td>
+          <td>${r[3]}</td>
+          <td>${r[4]}</td>
+          <td>${r[5]||"—"}</td>
+          <td>${r[6]||"—"}</td>
+          <td>${r[5]||r[6]?r[5]-r[6]:"—"}</td>
+          <td>${r[7]}</td>
+        </tr>
+      `).join("")}
+      </tbody>
+      </table>
+      <p class="small">اطلاعات ممکن است با برگزاری مسابقات تغییر کند.</p>
+    `;
+    return;
+  }
+
+  const list=stats[currentLeague][currentTab]||[];
+
+  if(!list.length){
+    box.innerHTML=`
+      <div class="empty">
+        <h3>${tabNames[currentTab]}</h3>
+        <p>اطلاعات تأییدشده برای نمایش ثبت نشده است.</p>
+      </div>`;
+    return;
+  }
+
+  const filtered=list.filter(p=>
+    p.name.toLowerCase().includes(search)||
+    p.team.toLowerCase().includes(search)
+  );
+
+  box.innerHTML=`
+    <table>
+    <thead>
+      <tr><th>رتبه</th><th>بازیکن</th><th>تیم</th><th>آمار</th></tr>
+    </thead>
+    <tbody>
+    ${filtered.map((p,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td>${p.name}</td>
+        <td>${p.team}</td>
+        <td>${p.value}</td>
+      </tr>
+    `).join("")}
+    </tbody>
+    </table>
+  `;
+}
+
+/* -------------------------
+   تب‌ها
+-------------------------- */
+
+document.querySelectorAll("[data-tab]").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    currentTab=b.dataset.tab;
+    document.getElementById("tableSearch").value="";
+    renderTable();
+  };
+});
+
+document.getElementById("tableSearch").addEventListener("input",renderTable);
+
+/* -------------------------
+   فیلتر مطالب
+-------------------------- */
+
+function renderFilters(){
+  const box=document.getElementById("newsFilters");
+  box.innerHTML="";
+
+  categories.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="filter-btn";
+    b.textContent=c;
+
+    if(c===newsFilter)b.classList.add("active");
+
+    b.onclick=()=>{
+      newsFilter=c;
+      newsLimit=12;
+      renderFilters();
+      renderNews();
+    };
+
+    box.appendChild(b);
+  });
+}
+
+/* -------------------------
+   نمایش مطالب
+-------------------------- */
+
+function renderNews(){
+  const box=document.getElementById("newsContainer");
+  const search=document.getElementById("newsSearch").value.trim().toLowerCase();
+
+  const filtered=news.filter(n=>{
+    const categoryOK=newsFilter==="همه"||n.category===newsFilter;
+    const searchOK=n.title.toLowerCase().includes(search)||
+                   n.text.toLowerCase().includes(search);
+    return categoryOK&&searchOK;
+  });
+
+  const visible=filtered.slice(0,newsLimit);
+
+  if(!visible.length){
+    box.innerHTML='<div class="empty">مطلبی پیدا نشد.</div>';
+    return;
+  }
+
+  box.innerHTML=visible.map(n=>`
+    <article class="news-card">
+      <span class="small">${n.category}</span>
+      <h3>${n.title}</h3>
+      <p>${n.text}</p>
+      <span class="small">یادداشت ${n.number} - مطلب نمونه</span>
+    </article>
+  `).join("");
+
+  document.getElementById("moreNews").style.display=
+    visible.length<filtered.length?"block":"none";
+}
+
+document.getElementById("newsSearch").addEventListener("input",()=>{
+  newsLimit=12;
+  renderNews();
+});
+
+document.getElementById("moreNews").onclick=()=>{
+  newsLimit+=12;
+  renderNews();
+};
+
+/* -------------------------
+   شروع سایت
+-------------------------- */
+
+renderLeagues();
+renderFilters();
+renderTable();
+renderNews();
+
+</script>
+</body>
+  </html><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOOTBALL 88</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#07130f;color:white;
+  font-family:Tahoma,Arial,sans-serif
+}
+header{
+  background:#10251c;text-align:center;padding:22px;
+  border-bottom:2px solid #21c477
+}
+header h1{color:#21c477;margin:0;font-size:30px}
+header p{color:#c4d6cc}
+.container{max-width:1250px;margin:auto;padding:16px}
+.hero{
+  background:linear-gradient(120deg,#174b31,#07130f);
+  border:1px solid #28734b;border-radius:16px;
+  padding:22px;margin-bottom:20px
+}
+.hero h2,.title{color:#35df91}
+.leagues{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px
+}
+button{
+  cursor:pointer;font-family:inherit;border:0
+}
+.league-btn,.tab-btn,.filter-btn{
+  background:#153526;color:white;padding:12px;
+  border-radius:9px;border:1px solid #28583f
+}
+.active{background:#20a965!important;color:#06170e!important;font-weight:bold}
+.panel{
+  background:#10251c;border:1px solid #244c37;
+  border-radius:14px;padding:15px;margin-top:18px
+}
+.tabs,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input{
+  width:100%;padding:12px;border-radius:8px;
+  border:1px solid #326548;background:#071a11;
+  color:white;font-family:inherit;margin:8px 0
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th,td{
+  padding:10px;text-align:center;
+  border-bottom:1px solid #294536;white-space:nowrap
+}
+th{background:#19452f;color:#8effc1}
+tr:hover{background:#183728}
+.news-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px
+}
+.news-card{
+  background:#153326;border:1px solid #28583f;
+  padding:15px;border-radius:12px
+}
+.news-card h3{color:#55e89d;font-size:16px}
+.news-card p{color:#d0dfd6;line-height:1.9;font-size:14px}
+.small{font-size:12px;color:#9cb9a7}
+.empty{text-align:center;padding:25px;color:#a9c5b4}
+footer{
+  text-align:center;padding:25px;color:#8ba998;
+  margin-top:30px;border-top:1px solid #244c37
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚽ FOOTBALL 88</h1>
+  <p>جدول لیگ‌ها | آمار بازیکنان | اخبار فوتبال</p>
+</header>
+
+<div class="container">
+
+<section class="hero">
+  <h2>به FOOTBALL 88 خوش آمدید</h2>
+  <p>جدول رده‌بندی و آمار فوتبال ۹ لیگ معتبر جهان را دنبال کنید.</p>
+  <p class="small">تاریخ مبنای اطلاعات: ۷ دسامبر ۲۰۲۶</p>
+</section>
+
+<h2 class="title">🏆 انتخاب لیگ</h2>
+<div class="leagues" id="leagueButtons"></div>
+
+<section class="panel">
+  <h2 id="leagueTitle" class="title">جدول لیگ</h2>
+  <p class="small" id="leagueSource"></p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="table">جدول لیگ</button>
+    <button class="tab-btn" data-tab="scorers">گلزنان</button>
+    <button class="tab-btn" data-tab="assists">پاس گل</button>
+    <button class="tab-btn" data-tab="keepers">دروازه‌بان‌ها</button>
+    <button class="tab-btn" data-tab="yellow">کارت زرد</button>
+    <button class="tab-btn" data-tab="red">کارت قرمز</button>
+  </div>
+
+  <input id="tableSearch" placeholder="جست‌وجوی تیم یا بازیکن...">
+  <div class="table-wrap" id="tableContent"></div>
+</section>
+
+<section class="panel">
+  <h2 class="title">📰 اخبار و مطالب فوتبالی</h2>
+  <input id="newsSearch" placeholder="جست‌وجوی اخبار...">
+  <div class="filters" id="newsFilters"></div>
+  <div class="news-grid" id="newsContainer"></div>
+  <button class="tab-btn" id="moreNews">مطالب بیشتر</button>
+</section>
+
+</div>
+
+<footer>
+  FOOTBALL 88 © 2026
+  <br>
+  <span class="small">وب‌سایت فوتبال</span>
+</footer>
+
+<script>
+
+/* -------------------------
+   لیگ‌ها
+-------------------------- */
+
+const leagues=[
+{id:"epl",name:"لیگ برتر انگلیس"},
+{id:"laliga",name:"لالیگا اسپانیا"},
+{id:"bundesliga",name:"بوندسلیگا آلمان"},
+{id:"seriea",name:"سری آ ایتالیا"},
+{id:"ligue1",name:"لیگ یک فرانسه"},
+{id:"iran",name:"لیگ برتر ایران"},
+{id:"saudi",name:"لیگ عربستان"},
+{id:"mls",name:"لیگ آمریکا MLS"},
+{id:"portugal",name:"لیگ پرتغال"}
+];
+
+/*
+ساختار هر ردیف:
+[نام تیم، بازی، برد، مساوی، باخت، گل زده، گل خورده، امتیاز]
+*/
+
+const tables={
+
+/* انگلیس */
+epl:[
+["Arsenal",14,9,4,1,21,11,31],
+["Manchester City",14,8,3,3,27,17,27],
+["Liverpool",14,7,4,3,21,15,25],
+["Brighton",14,7,3,4,26,10,24],
+["Leeds United",14,6,5,3,19,12,23],
+["Brentford",14,5,7,2,26,13,22],
+["Chelsea",14,7,1,6,27,24,22],
+["Bournemouth",14,6,4,4,20,17,22],
+["Hull City",14,5,6,3,19,14,21],
+["Tottenham",14,5,5,4,16,13,20],
+["Aston Villa",14,4,7,3,21,23,19],
+["Newcastle",14,5,4,5,18,20,19],
+["Everton",14,4,6,4,16,19,18],
+["Coventry",14,5,0,9,16,27,15],
+["Nottingham Forest",14,3,5,6,13,18,14],
+["Fulham",14,2,7,5,15,18,13],
+["Ipswich",14,3,3,8,18,28,12],
+["Sunderland",14,3,3,8,10,21,12],
+["Manchester United",14,2,5,7,18,30,11],
+["Crystal Palace",14,2,2,10,18,35,8]
+],
+
+/* اسپانیا */
+laliga:[
+["Barcelona",16,15,0,1,62,18,45],
+["Real Madrid",15,12,0,3,38,13,36],
+["Atletico Madrid",15,11,1,3,30,14,34],
+["Real Betis",14,8,3,3,21,17,27],
+["Sevilla",14,6,4,4,22,22,22],
+["Real Sociedad",16,7,1,8,26,34,22],
+["Villarreal",15,6,3,6,24,20,21],
+["Alaves",15,5,5,5,22,21,20],
+["Racing Santander",15,6,2,7,24,35,20],
+["Athletic Bilbao",13,5,4,4,19,15,19],
+["Osasuna",15,5,4,6,15,24,19],
+["Deportivo",15,4,6,5,19,23,18],
+["Rayo Vallecano",14,5,3,6,18,23,18],
+["Espanyol",15,4,5,6,16,16,17],
+["Celta Vigo",15,2,7,6,13,18,13],
+["Valencia",14,3,4,7,10,21,13],
+["Getafe",14,3,4,7,8,21,13],
+["Levante",15,2,6,7,19,27,12],
+["Elche",15,2,5,8,17,25,11],
+["Malaga",14,0,5,9,12,28,5]
+],
+
+/* آلمان */
+bundesliga:[
+["Borussia Dortmund",12,8,3,1,19,9,27],
+["Bayern Munich",12,7,5,0,31,10,26],
+["Bayer Leverkusen",12,8,1,3,29,19,25],
+["Freiburg",12,7,3,2,24,13,24],
+["RB Leipzig",12,7,1,4,35,19,22],
+["Werder Bremen",12,5,4,3,25,20,19],
+["Eintracht Frankfurt",12,5,4,3,20,23,19],
+["Augsburg",12,5,3,4,29,21,18],
+["Mainz",12,5,1,6,24,24,16],
+["Elversberg",12,5,1,6,22,26,16],
+["Hamburger SV",12,5,1,6,12,25,16],
+["Stuttgart",12,4,2,6,19,22,14],
+["FC Koln",12,3,4,5,16,17,13],
+["Paderborn",12,3,4,5,16,17,13],
+["Hoffenheim",12,4,1,7,17,23,13],
+["Schalke",12,1,4,7,6,20,7],
+["Union Berlin",12,1,4,7,10,30,7],
+["Borussia Monchengladbach",12,1,2,9,16,32,5]
+],
+
+/* ایتالیا */
+seriea:[
+["Lazio",14,11,3,0,32,12,36],
+["Roma",14,10,3,1,40,12,33],
+["Inter",14,10,3,1,40,21,33],
+["Milan",14,9,4,1,29,14,31],
+["Como",14,9,2,3,23,12,29],
+["Frosinone",14,7,3,4,32,24,24],
+["Juventus",14,7,3,4,23,15,24],
+["Bologna",14,6,4,4,18,15,22],
+["Napoli",14,5,4,5,19,15,19],
+["Atalanta",14,5,4,5,25,27,19],
+["Genoa",14,5,2,7,15,22,17],
+["Cagliari",13,5,1,7,10,18,16],
+["Torino",14,4,3,7,18,22,15],
+["Monza",14,4,1,9,22,29,13],
+["Lecce",14,4,1,9,14,27,13],
+["Fiorentina",13,2,3,8,17,29,9],
+["Sassuolo",13,2,3,8,16,31,9],
+["Parma",14,2,3,9,10,25,9],
+["Udinese",14,2,3,9,14,30,9],
+["Venezia",13,2,1,10,8,25,7]
+],
+
+/* فرانسه */
+ligue1:[
+["Paris Saint-Germain",13,10,2,1,29,12,32],
+["Marseille",13,8,0,5,27,17,24],
+["Paris FC",13,7,3,3,21,11,24],
+["Lyon",13,7,2,4,19,13,23],
+["Monaco",13,6,5,2,19,14,23],
+["Lille",13,6,4,3,16,11,22],
+["Brest",13,6,3,4,23,16,21],
+["Nice",13,6,2,5,21,17,20],
+["Rennes",13,6,2,5,28,28,20],
+["Lorient",13,5,4,4,12,11,19],
+["Lens",13,5,2,6,23,19,17],
+["Toulouse",13,4,5,4,19,19,17],
+["Le Mans",13,3,6,4,17,22,15],
+["Strasbourg",13,4,1,8,21,26,13],
+["Auxerre",13,3,3,7,15,28,12],
+["Troyes",13,3,2,8,12,24,11],
+["Angers",13,2,2,9,12,30,8],
+["Le Havre",13,1,2,10,12,28,5]
+],
+
+/* ایران - اطلاعات جدول از منبع جایگزین فوتبالی */
+iran:[
+["سپاهان",15,9,3,3,31,13,30],
+["پرسپولیس",15,9,3,3,27,9,30],
+["استقلال",13,7,6,0,17,6,27],
+["فولاد",15,6,8,1,14,8,26],
+["تراکتور",12,7,3,2,14,4,24],
+["آلومینیوم اراک",15,4,8,3,14,11,20],
+["فجر سپاسی",14,4,8,2,16,17,20],
+["گل‌گهر",14,5,4,5,14,12,19],
+["چادرملو",15,4,7,4,15,22,19],
+["خیبر خرم‌آباد",14,4,6,4,15,15,18],
+["ذوب‌آهن",15,3,7,5,12,12,16],
+["نساجی",15,3,7,5,13,16,16],
+["پیکان",15,3,7,5,12,16,16],
+["استقلال خوزستان",15,3,6,6,13,20,15],
+["صنعت نفت آبادان",14,3,5,6,8,17,14],
+["شمس‌آذر",14,2,4,8,9,18,10],
+["ملوان",14,2,3,9,11,23,9],
+["مس شهربابک",14,0,7,7,10,26,7]
+],
+
+/* عربستان */
+saudi:[
+["Al-Hilal",13,12,0,1,0,0,36],
+["Al-Nassr",14,11,1,2,0,0,34],
+["Al-Qadisiyah",14,10,1,3,0,0,31],
+["Al-Ahli",14,10,0,4,0,0,30],
+["Al-Ittihad",13,8,4,1,0,0,28],
+["NEOM",14,7,1,6,0,0,22],
+["Al-Shabab",13,5,5,3,0,0,20],
+["Al-Ettifaq",14,5,4,5,0,0,19],
+["Al-Kholood",13,5,3,5,0,0,18],
+["Al-Khaleej",14,3,7,4,0,0,16],
+["Al-Diriyah",14,4,4,6,0,0,16],
+["Al-Fayha",14,3,5,6,0,0,14],
+["Al-Hazm",14,3,4,7,0,0,13],
+["Al-Riyadh",13,3,3,7,0,0,12],
+["Al-Faisaly",14,2,5,7,0,0,11],
+["Al-Fateh",14,2,3,9,0,0,9],
+["Al-Taawoun",14,1,5,8,0,0,8],
+["Abha",13,0,3,10,0,0,3]
+],
+
+/* آمریکا */
+mls:[],
+
+/* پرتغال */
+portugal:[
+["FC Porto",13,12,1,0,31,7,37],
+["Benfica",13,11,1,1,38,10,34],
+["Sporting CP",13,8,3,2,27,15,27],
+["Santa Clara",13,7,4,2,20,10,25],
+["Gil Vicente",13,6,3,4,14,10,21],
+["Braga",13,6,3,4,17,14,21],
+["Arouca",13,6,3,4,15,11,21],
+["Academico Viseu",13,6,2,5,17,18,20],
+["Famalicao",13,4,4,5,18,19,16],
+["Alverca",12,4,3,5,16,16,15],
+["Moreirense",12,4,2,6,13,20,14],
+["Estrela",13,3,5,5,19,23,14],
+["Nacional",13,4,1,8,13,24,13],
+["Vitoria Guimaraes",13,2,5,6,12,13,11],
+["Casa Pia",13,2,4,7,9,23,10],
+["Rio Ave",13,2,3,8,11,26,9],
+["Maritimo",12,2,2,8,12,26,8],
+["Estoril",12,0,3,9,6,23,3]
+]
+
+};
+
+/* -------------------------
+   منبع جدول‌ها
+-------------------------- */
+
+const sources={
+epl:"منبع: FPL Dave و داده‌های جدول لیگ برتر - بررسی ۷ دسامبر ۲۰۲۶",
+laliga:"منبع: وب‌سایت رسمی لالیگا",
+bundesliga:"منبع: وب‌سایت رسمی بوندسلیگا",
+seriea:"منبع: وب‌سایت رسمی سری آ",
+ligue1:"منبع: داده‌های جدول فصل ۲۰۲۶/۲۷",
+iran:"منبع جایگزین: Footballitarin؛ جدول مستقیماً از فوتبالی تأیید نشده است",
+saudi:"منبع: Goltiki / API-Football",
+mls:"جدول کامل MLS هنوز ثبت نشده است",
+portugal:"منبع: EventGlobe / ESPN"
+};
+
+/* -------------------------
+   آمار بازیکنان
+-------------------------- */
+
+const stats={};
+
+leagues.forEach(l=>{
+  stats[l.id]={
+    scorers:[],
+    assists:[],
+    keepers:[],
+    yellow:[],
+    red:[]
+  };
+});
+
+/* -------------------------
+   مطالب سایت
+-------------------------- */
+
+const categories=[
+"همه","انگلیس","اسپانیا","آلمان","ایتالیا",
+"فرانسه","ایران","عربستان","آمریکا","پرتغال","تحلیلی"
+];
+
+const articles=[
+["تحلیلی","چرا فوتبال جذاب است؟","فوتبال ترکیبی از مهارت، تاکتیک، سرعت تصمیم‌گیری و کار گروهی است."],
+["انگلیس","آشنایی با لیگ برتر انگلیس","لیگ برتر انگلیس یکی از رقابت‌های شناخته‌شده فوتبال باشگاهی است."],
+["اسپانیا","سبک فوتبال اسپانیا","تیم‌های اسپانیایی معمولاً به حفظ توپ و بازی ترکیبی توجه دارند."],
+["آلمان","ویژگی فوتبال آلمان","نظم تاکتیکی و پرسینگ از ویژگی‌های مهم فوتبال آلمان هستند."],
+["ایتالیا","هنر دفاع در فوتبال ایتالیا","سازمان دفاعی و مدیریت فضا در فوتبال ایتالیا اهمیت زیادی دارد."],
+["فرانسه","استعدادهای فوتبال فرانسه","فوتبال فرانسه بازیکنان زیادی را به سطح اول فوتبال معرفی کرده است."],
+["ایران","فوتبال باشگاهی ایران","رقابت‌های باشگاهی ایران طرفداران زیادی در شهرهای مختلف دارد."],
+["عربستان","رشد فوتبال عربستان","لیگ عربستان در سال‌های اخیر توجه زیادی به خود جلب کرده است."],
+["آمریکا","ساختار لیگ MLS","لیگ MLS ساختاری متفاوت از بسیاری از لیگ‌های اروپایی دارد."],
+["پرتغال","فوتبال پرتغال","باشگاه‌های پرتغالی در پرورش استعدادهای جوان نقش مهمی دارند."],
+["تحلیلی","نقش هافبک در فوتبال","هافبک‌ها در انتقال توپ از دفاع به حمله نقش کلیدی دارند."],
+["تحلیلی","اهمیت پرسینگ","پرسینگ هماهنگ می‌تواند زمان تصمیم‌گیری حریف را محدود کند."],
+["تحلیلی","وظایف مدافع میانی","مدافع میانی باید پوشش دفاعی و جای‌گیری را مدیریت کند."],
+["تحلیلی","چرا عرض زمین مهم است؟","استفاده از عرض زمین می‌تواند فضای بیشتری برای حمله ایجاد کند."],
+["تحلیلی","ضربات ایستگاهی","کرنر و ضربه آزاد فرصت‌هایی برای ایجاد موقعیت گل هستند."],
+["تحلیلی","اهمیت دروازه‌بان","دروازه‌بان علاوه بر مهار توپ در سازمان‌دهی دفاع نقش دارد."],
+["تحلیلی","فوتبال مالکانه","در فوتبال مالکانه تیم تلاش می‌کند با گردش توپ جریان بازی را کنترل کند."],
+["تحلیلی","ضدحمله چیست؟","ضدحمله حمله‌ای سریع پس از به‌دست‌آوردن توپ است."],
+["تحلیلی","نقش کاپیتان","کاپیتان در هماهنگی و ارتباط میان بازیکنان اهمیت دارد."],
+["تحلیلی","آمادگی بدنی در فوتبال","استقامت، سرعت و توان بازیابی برای بازیکنان فوتبال مهم هستند."]
+];
+
+const news=[];
+for(let i=0;i<98;i++){
+  const a=articles[i%articles.length];
+  news.push({
+    category:a[0],
+    title:a[1],
+    text:a[2],
+    number:i+1
+  });
+}
+
+/* -------------------------
+   وضعیت برنامه
+-------------------------- */
+
+let currentLeague="epl";
+let currentTab="table";
+let newsFilter="همه";
+let newsLimit=12;
+
+const tabNames={
+table:"جدول لیگ",
+scorers:"گلزنان",
+assists:"پاس گل",
+keepers:"دروازه‌بان‌ها",
+yellow:"کارت زرد",
+red:"کارت قرمز"
+};
+
+/* -------------------------
+   انتخاب لیگ
+-------------------------- */
+
+function renderLeagues(){
+  const box=document.getElementById("leagueButtons");
+  box.innerHTML="";
+
+  leagues.forEach(l=>{
+    const b=document.createElement("button");
+    b.className="league-btn";
+    b.textContent=l.name;
+
+    if(l.id===currentLeague)b.classList.add("active");
+
+    b.onclick=()=>{
+      currentLeague=l.id;
+      document.getElementById("tableSearch").value="";
+      renderLeagues();
+      renderTable();
+    };
+
+    box.appendChild(b);
+  });
+}
+
+/* -------------------------
+   نمایش جدول
+-------------------------- */
+
+function renderTable(){
+  const box=document.getElementById("tableContent");
+  const league=leagues.find(l=>l.id===currentLeague);
+  const search=document.getElementById("tableSearch").value.trim().toLowerCase();
+
+  document.getElementById("leagueTitle").textContent=league.name;
+  document.getElementById("leagueSource").textContent=sources[currentLeague];
+
+  if(currentTab==="table"){
+    const rows=tables[currentLeague]||[];
+
+    if(!rows.length){
+      box.innerHTML='<div class="empty">اطلاعات جدول این لیگ هنوز ثبت نشده است.</div>';
+      return;
+    }
+
+    const filtered=rows.filter(r=>r[0].toLowerCase().includes(search));
+
+    box.innerHTML=`
+      <table>
+      <thead>
+      <tr>
+        <th>رتبه</th><th>تیم</th><th>بازی</th>
+        <th>برد</th><th>مساوی</th><th>باخت</th>
+        <th>گل زده</th><th>گل خورده</th>
+        <th>تفاضل</th><th>امتیاز</th>
+      </tr>
+      </thead>
+      <tbody>
+      ${filtered.map((r,i)=>`
+        <tr>
+          <td>${rows.indexOf(r)+1}</td>
+          <td>${r[0]}</td>
+          <td>${r[1]}</td>
+          <td>${r[2]}</td>
+          <td>${r[3]}</td>
+          <td>${r[4]}</td>
+          <td>${r[5]||"—"}</td>
+          <td>${r[6]||"—"}</td>
+          <td>${r[5]||r[6]?r[5]-r[6]:"—"}</td>
+          <td>${r[7]}</td>
+        </tr>
+      `).join("")}
+      </tbody>
+      </table>
+      <p class="small">اطلاعات ممکن است با برگزاری مسابقات تغییر کند.</p>
+    `;
+    return;
+  }
+
+  const list=stats[currentLeague][currentTab]||[];
+
+  if(!list.length){
+    box.innerHTML=`
+      <div class="empty">
+        <h3>${tabNames[currentTab]}</h3>
+        <p>اطلاعات تأییدشده برای نمایش ثبت نشده است.</p>
+      </div>`;
+    return;
+  }
+
+  const filtered=list.filter(p=>
+    p.name.toLowerCase().includes(search)||
+    p.team.toLowerCase().includes(search)
+  );
+
+  box.innerHTML=`
+    <table>
+    <thead>
+      <tr><th>رتبه</th><th>بازیکن</th><th>تیم</th><th>آمار</th></tr>
+    </thead>
+    <tbody>
+    ${filtered.map((p,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td>${p.name}</td>
+        <td>${p.team}</td>
+        <td>${p.value}</td>
+      </tr>
+    `).join("")}
+    </tbody>
+    </table>
+  `;
+}
+
+/* -------------------------
+   تب‌ها
+-------------------------- */
+
+document.querySelectorAll("[data-tab]").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    currentTab=b.dataset.tab;
+    document.getElementById("tableSearch").value="";
+    renderTable();
+  };
+});
+
+document.getElementById("tableSearch").addEventListener("input",renderTable);
+
+/* -------------------------
+   فیلتر مطالب
+-------------------------- */
+
+function renderFilters(){
+  const box=document.getElementById("newsFilters");
+  box.innerHTML="";
+
+  categories.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="filter-btn";
+    b.textContent=c;
+
+    if(c===newsFilter)b.classList.add("active");
+
+    b.onclick=()=>{
+      newsFilter=c;
+      newsLimit=12;
+      renderFilters();
+      renderNews();
+    };
+
+    box.appendChild(b);
+  });
+}
+
+/* -------------------------
+   نمایش مطالب
+-------------------------- */
+
+function renderNews(){
+  const box=document.getElementById("newsContainer");
+  const search=document.getElementById("newsSearch").value.trim().toLowerCase();
+
+  const filtered=news.filter(n=>{
+    const categoryOK=newsFilter==="همه"||n.category===newsFilter;
+    const searchOK=n.title.toLowerCase().includes(search)||
+                   n.text.toLowerCase().includes(search);
+    return categoryOK&&searchOK;
+  });
+
+  const visible=filtered.slice(0,newsLimit);
+
+  if(!visible.length){
+    box.innerHTML='<div class="empty">مطلبی پیدا نشد.</div>';
+    return;
+  }
+
+  box.innerHTML=visible.map(n=>`
+    <article class="news-card">
+      <span class="small">${n.category}</span>
+      <h3>${n.title}</h3>
+      <p>${n.text}</p>
+      <span class="small">یادداشت ${n.number} - مطلب نمونه</span>
+    </article>
+  `).join("");
+
+  document.getElementById("moreNews").style.display=
+    visible.length<filtered.length?"block":"none";
+}
+
+document.getElementById("newsSearch").addEventListener("input",()=>{
+  newsLimit=12;
+  renderNews();
+});
+
+document.getElementById("moreNews").onclick=()=>{
+  newsLimit+=12;
+  renderNews();
+};
+
+/* -------------------------
+   شروع سایت
+-------------------------- */
+
+renderLeagues();
+renderFilters();
+renderTable();
+renderNews();
+
+</script>
+</body>
+</html>
