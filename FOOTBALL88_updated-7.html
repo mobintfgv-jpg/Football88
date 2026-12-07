@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOOTBALL 88</title>
+<style>
+:root{--bg:#07111d;--panel:#101d2b;--line:#26394d;--txt:#f2f6fb;--muted:#9aabba;--green:#32d583}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px Tahoma;line-height:1.9}
+.wrap{width:min(1150px,94%);margin:auto}header{background:#081522;padding:15px 0;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav,.links{display:flex;gap:15px;flex-wrap:wrap}a{color:var(--green);text-decoration:none}.brand{font-size:25px;font-weight:bold;color:white}.brand b{color:var(--green)}
+.hero{padding:35px 0}.hero h1{font-size:clamp(30px,5vw,48px)}.muted,small{color:var(--muted)}
+.notice,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:12px 0}
+.notice{color:#f7d98d;border-color:#66552b;background:#2c2514}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:center}td:nth-child(2),th:nth-child(2){text-align:right}th{color:var(--muted)}.good{color:var(--green);font-weight:bold}
+.player{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--line)}.score{font-size:25px;font-weight:bold}.section{padding:16px 0}footer{padding:25px;text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="#">FOOTBALL <b>88</b></a><nav><a href="#leagues">جدول لیگ‌ها</a><a href="#ucl">لیگ قهرمانان</a><a href="#players">آمار بازیکنان</a><a href="#arsenal">آرسنال</a><a href="#sources">منابع</a></nav></div></header>
+<main class="wrap"><section class="hero"><span class="muted">مرجع فوتبال اروپا</span><h1>همه دنیای فوتبال، <span style="color:var(--green)">در یک نگاه</span></h1>
+<p>نسخه به‌روزشده FOOTBALL 88 · تصویر آماری فصل ۲۰۲۶/۲۷ · بررسی‌شده در ۷ دسامبر ۲۰۲۶</p>
+<div class="links"><a href="https://footballi.net/live-scores">نتایج زنده فوتبالی</a><a href="https://www.uefa.com/uefachampionsleague/standings/">جدول رسمی لیگ قهرمانان</a></div></section>
+<div class="notice">این صفحه آمار زنده نیست. جدول‌ها فقط پنج تیم اولِ داده‌های منتشرشده را نشان می‌دهند و ممکن است پس از مسابقات تغییر کنند. داده‌ها مستقیماً از API فوتبالی دریافت نمی‌شوند؛ منبع هر بخش در پایین صفحه آمده است.</div>
+<section id="leagues" class="section"><h2>🏆 پنج لیگ معتبر اروپا</h2><div class="grid" id="leagueGrid"></div></section>
+<section id="ucl" class="section"><h2>🌟 لیگ قهرمانان اروپا</h2><div class="card"><p>برای جلوگیری از نمایش جدول قدیمی یا تأییدنشده، رتبه‌بندی این رقابت در این صفحه بازسازی نشده است.</p><a href="https://www.uefa.com/uefachampionsleague/standings/">مشاهده جدول رسمی UEFA</a></div></section>
+<section id="players" class="section"><h2>📊 آمار بازیکنان</h2><div class="grid">
+<div class="card"><h3>⚽ گلزنان برتر لالیگا</h3><div id="scorers"></div><small>آمار فصل ۲۰۲۶/۲۷</small></div>
+<div class="card"><h3>🎯 پاسورهای برتر لیگ برتر</h3><div id="assists"></div><small>آمار صفحه لیگ برتر FotMob</small></div>
+<div class="card"><h3>🧤 کلین‌شیت لیگ برتر</h3><div id="keepers"></div><small>آمار صفحه لیگ برتر FotMob</small></div>
+</div></section>
+<section id="arsenal" class="section"><h2>🔴 آرسنال</h2><div class="card">
+<div class="player">بوکایو ساکا <b>۷</b></div><div class="player">مارتین اودگارد <b>۸</b></div><div class="player">دکلان رایس <b>۴۱</b></div><div class="player">ویلیام سالیبا <b>۲</b></div>
+<small>فهرست منتخب بازیکنان است و آمار عملکرد فصل جاری را ادعا نمی‌کند.</small></div></section>
+<section id="sources" class="section"><h2>🔎 منابع</h2><div class="card">
+<p>جداول لیگ‌ها: داده‌های جدول فصل ۲۰۲۶/۲۷ گردآوری‌شده در ۷ دسامبر ۲۰۲۶. آمار بازیکنان: FootyMetrics و FotMob. جدول لیگ قهرمانان: UEFA.</p>
+<div class="links"><a href="https://footballi.net">فوتبالی</a><a href="https://www.footymetrics.com/player-stats">FootyMetrics</a><a href="https://www.fotmob.com/fa/leagues/47/stats/premier-league/goals">FotMob</a><a href="https://www.uefa.com/uefachampionsleague/standings/">UEFA</a></div>
+<p class="muted">این فایل به‌روزرسانی خودکار ندارد؛ برای تازه‌سازی باید داده‌های جدید وارد شوند یا API معتبر متصل شود.</p></div></section></main>
+<footer>FOOTBALL 88 · آمار با ذکر منبع · ۷ دسامبر ۲۰۲۶</footer>
+<script>
+const leagues=[
+["🏴","لیگ برتر انگلیس",[["آرسنال",13,30,10],["منچسترسیتی",14,27,10],["لیورپول",14,25,6],["برایتون",14,24,16],["لیدز یونایتد",14,23,7]]],
+["🇪🇸","لالیگا اسپانیا",[["بارسلونا",16,45,44],["رئال مادرید",15,36,25],["اتلتیکو مادرید",15,34,16],["رئال بتیس",14,27,4],["سویا",14,22,0]]],
+["🇮🇹","سری آ ایتالیا",[["لاتزیو",14,36,20],["رم",14,33,28],["اینتر",14,33,19],["میلان",13,30,15],["کومو",14,29,11]]],
+["🇩🇪","بوندسلیگا آلمان",[["بایرن مونیخ",12,26,21],["بایر لورکوزن",12,25,10],["فرایبورگ",12,24,11],["دورتموند",11,24,9],["لایپزیگ",12,22,16]]],
+["🇫🇷","لوشامپیونه فرانسه",[["پاری‌سن‌ژرمن",13,32,17],["پاریس اف‌سی",13,24,10],["لیون",13,23,6],["موناکو",13,23,5],["لیل",13,22,5]]]
+];
+document.getElementById('leagueGrid').innerHTML=leagues.map(l=>`<div class="card"><h3>${l[0]} ${l[1]}</h3><table><tr><th>#</th><th>تیم</th><th>بازی</th><th>امتیاز</th><th>تفاضل</th></tr>${l[2].map((t,i)=>`<tr><td>${i+1}</td><td>${t[0]}</td><td>${t[1]}</td><td class="good">${t[2]}</td><td>${t[3]>0?'+':''}${t[3]}</td></tr>`).join('')}</table></div>`).join('');
+function fill(id,arr){document.getElementById(id).innerHTML=arr.map((x,i)=>`<div class="player"><span>${i+1}. ${x[0]}<small>${x[1]}</small></span><b class="good">${x[2]}</b></div>`).join('')}
+fill('scorers',[['رافینیا','بارسلونا · گل',21],['کیلیان امباپه','رئال مادرید · گل',14],['یاسیر زبیری','راسیگ · گل',12],['لامین یامال','بارسلونا · گل',12],['آنت بودیمیر','اوساسونا · گل',10]]);
+fill('assists',[['فلوریان ویرتز','لیورپول · پاس گل',5],['دکلان رایس','آرسنال · پاس گل',5],['ایوانیلسون','بورنموث · پاس گل',5]]);
+fill('keepers',[['آلیسون بکر','لیورپول · کلین‌شیت',7],['داوید رایا','آرسنال · کلین‌شیت',7],['بارت فربروخن','برایتون · کلین‌شیت',7]]);
+</script></body></html>
