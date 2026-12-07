@@ -1,1 +1,849 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOOTBALL 88</title>
 
+<style>
+:root{
+--bg:#07131d;
+--panel:#102532;
+--panel2:#173442;
+--gold:#e8bd63;
+--green:#4bd49a;
+--text:#f1f6f7;
+--muted:#9bb0ba;
+--line:#294858;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Tahoma,Arial;
+line-height:1.8;
+}
+header{
+background:#0a1b27;
+border-bottom:1px solid var(--line);
+padding:15px;
+position:sticky;
+top:0;
+z-index:10;
+}
+.container{
+width:94%;
+max-width:1200px;
+margin:auto;
+}
+.brand{
+font-size:25px;
+font-weight:bold;
+color:var(--gold);
+}
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:12px;
+}
+button,select,input,textarea{
+font-family:inherit;
+}
+button{
+background:var(--panel2);
+color:white;
+border:1px solid var(--line);
+padding:9px 14px;
+border-radius:9px;
+cursor:pointer;
+}
+button:hover,.active{
+background:var(--gold);
+color:#101820;
+}
+.hero{
+margin-top:25px;
+padding:35px;
+border-radius:20px;
+background:linear-gradient(120deg,#173b37,#142b42,#101e2b);
+border:1px solid var(--line);
+}
+.hero h1{
+font-size:35px;
+color:var(--gold);
+}
+.hero p{color:var(--muted)}
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-top:20px;
+}
+.stat,.card,.panel{
+background:var(--panel);
+padding:18px;
+border-radius:14px;
+border:1px solid var(--line);
+}
+.stat strong{
+display:block;
+font-size:25px;
+color:var(--gold);
+}
+section{margin-top:35px}
+h2{color:var(--gold)}
+.leagues{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+.league{
+text-align:right;
+min-height:85px;
+}
+.toolbar{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:15px 0;
+}
+input,select,textarea{
+background:#081923;
+border:1px solid var(--line);
+color:white;
+padding:10px;
+border-radius:8px;
+}
+table{
+width:100%;
+border-collapse:collapse;
+min-width:700px;
+}
+th,td{
+padding:10px;
+border-bottom:1px solid var(--line);
+text-align:center;
+}
+th{
+background:#173442;
+color:var(--gold);
+}
+.table-wrap{
+overflow-x:auto;
+border-radius:10px;
+}
+.tabs{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin:15px 0;
+}
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+.club{
+background:var(--panel);
+padding:15px;
+border:1px solid var(--line);
+border-radius:13px;
+}
+.club h3{margin-top:0}
+.numbers{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+text-align:center;
+}
+.numbers div{
+background:var(--panel2);
+padding:8px 3px;
+border-radius:8px;
+}
+.numbers strong{
+display:block;
+font-size:20px;
+color:var(--gold);
+}
+.numbers small{color:var(--muted)}
+.news{
+background:var(--panel);
+padding:15px;
+border-radius:12px;
+border:1px solid var(--line);
+margin-bottom:10px;
+}
+.news h3{color:var(--gold)}
+.news p{color:var(--muted)}
+.empty{
+padding:25px;
+text-align:center;
+color:var(--muted);
+background:var(--panel);
+border:1px dashed var(--line);
+border-radius:12px;
+}
+.note{
+color:var(--muted);
+font-size:12px;
+}
+.admin{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+footer{
+margin-top:40px;
+padding:25px;
+text-align:center;
+color:var(--muted);
+border-top:1px solid var(--line);
+}
+@media(max-width:750px){
+.leagues,.cards{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
+.admin{grid-template-columns:1fr}
+.hero h1{font-size:26px}
+}
+@media(max-width:480px){
+.leagues,.cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<div class="brand">⚽ FOOTBALL 88</div>
+<nav>
+<button onclick="go('home')">خانه</button>
+<button onclick="go('leagues')">لیگ‌ها</button>
+<button onclick="go('honours')">افتخارات</button>
+<button onclick="go('news')">اخبار</button>
+<button onclick="go('admin')">مدیریت</button>
+</nav>
+</div>
+</header>
+
+<main class="container" id="home">
+
+<div class="hero">
+<h1>FOOTBALL 88</h1>
+<p>مرکز جامع آمار، اخبار و افتخارات فوتبال جهان</p>
+<p>۹ لیگ فوتبال در یک محیط حرفه‌ای و یکپارچه</p>
+<button onclick="go('leagues')">مشاهده لیگ‌ها</button>
+</div>
+
+<div class="stats">
+<div class="stat"><strong>۹</strong>لیگ فوتبال</div>
+<div class="stat"><strong>۵</strong>دسته آمار بازیکنان</div>
+<div class="stat"><strong>🏆</strong>افتخارات باشگاه‌ها</div>
+<div class="stat"><strong>۹۸</strong>ظرفیت خبرها</div>
+</div>
+
+<section id="leagues">
+<h2>🌍 لیگ‌های فوتبال</h2>
+<div class="leagues" id="leagueList"></div>
+</section>
+
+<section class="panel" id="leagueDetails">
+<h2 id="leagueTitle">اطلاعات لیگ</h2>
+
+<div class="tabs">
+<button onclick="showTab('table')">جدول لیگ</button>
+<button onclick="showTab('goals')">گلزنان</button>
+<button onclick="showTab('assists')">پاس گل</button>
+<button onclick="showTab('keepers')">کلین‌شیت</button>
+<button onclick="showTab('yellow')">کارت زرد</button>
+<button onclick="showTab('red')">کارت قرمز</button>
+</div>
+
+<div id="leagueContent" class="empty">
+ابتدا یک لیگ را انتخاب کن.
+</div>
+</section>
+
+<section id="honours">
+<h2>🏆 افتخارات باشگاه‌ها</h2>
+<p class="note">
+جام‌های رسمی داخلی و بین‌المللی تا ۷ دسامبر ۲۰۲۶.
+</p>
+
+<div class="toolbar">
+<select id="honourLeague" onchange="renderHonours()">
+<option value="all">تمام لیگ‌ها</option>
+</select>
+<input id="honourSearch"
+placeholder="جست‌وجوی باشگاه"
+oninput="renderHonours()">
+</div>
+
+<div class="cards" id="honourCards">
+<div class="empty">هنوز باشگاهی ثبت نشده است.</div>
+</div>
+</section>
+
+<section id="news">
+<h2>📰 اخبار فوتبال</h2>
+
+<div class="toolbar">
+<input id="newsSearch"
+placeholder="جست‌وجوی خبر"
+oninput="renderNews()">
+<select id="newsCategory" onchange="renderNews()">
+<option value="all">تمام دسته‌ها</option>
+<option>لیگ‌ها</option>
+<option>باشگاه‌ها</option>
+<option>بازیکنان</option>
+<option>تاریخ فوتبال</option>
+</select>
+</div>
+
+<div id="newsList"></div>
+<p id="newsCount" class="note"></p>
+</section>
+
+<section id="admin">
+<h2>⚙️ مدیریت اطلاعات سایت</h2>
+
+<div class="admin">
+
+<div class="panel">
+<h3>افزودن باشگاه</h3>
+<select id="teamLeague"></select>
+<input id="teamName" placeholder="نام باشگاه">
+<button onclick="addTeam()">افزودن باشگاه</button>
+</div>
+
+<div class="panel">
+<h3>ثبت افتخارات</h3>
+<select id="honourTeam"></select>
+<input id="domestic" type="number" min="0" placeholder="جام داخلی">
+<input id="international" type="number" min="0" placeholder="جام بین‌المللی">
+<button onclick="saveHonours()">ذخیره افتخارات</button>
+</div>
+
+<div class="panel">
+<h3>ثبت آمار بازیکن</h3>
+<select id="playerLeague"></select>
+<select id="playerType">
+<option value="goals">گلزنان</option>
+<option value="assists">پاس گل</option>
+<option value="keepers">کلین‌شیت</option>
+<option value="yellow">کارت زرد</option>
+<option value="red">کارت قرمز</option>
+</select>
+<input id="playerName" placeholder="نام بازیکن">
+<input id="playerClub" placeholder="نام باشگاه">
+<input id="playerValue" type="number" min="0" placeholder="تعداد">
+<button onclick="addPlayer()">ثبت آمار</button>
+</div>
+
+<div class="panel">
+<h3>ثبت خبر جدید</h3>
+<input id="newsTitle" placeholder="عنوان خبر">
+<select id="newsCat">
+<option>لیگ‌ها</option>
+<option>باشگاه‌ها</option>
+<option>بازیکنان</option>
+<option>تاریخ فوتبال</option>
+</select>
+<textarea id="newsBody" placeholder="متن خبر"></textarea>
+<input id="newsSource" placeholder="منبع خبر">
+<button onclick="addNews()">انتشار خبر</button>
+</div>
+
+</div>
+
+<div class="toolbar">
+<button onclick="backup()">دانلود نسخه پشتیبان</button>
+<button onclick="resetData()">پاک‌کردن اطلاعات محلی</button>
+</div>
+
+<p class="note">
+اطلاعات ثبت‌شده در این قسمت در مرورگر ذخیره می‌شوند.
+برای انتشار عمومی باید داده‌ها در فایل سایت قرار بگیرند.
+</p>
+</section>
+
+</main>
+
+<footer>
+FOOTBALL 88 © 2026
+<br>
+مرکز آمار و تاریخ فوتبال
+</footer>
+
+<script>
+
+// فهرست ۹ لیگ
+
+const leagues=[
+{id:"epl",name:"لیگ برتر انگلیس",icon:"🏴"},
+{id:"laliga",name:"لالیگا اسپانیا",icon:"🇪🇸"},
+{id:"bundesliga",name:"بوندسلیگا آلمان",icon:"🇩🇪"},
+{id:"seriea",name:"سری آ ایتالیا",icon:"🇮🇹"},
+{id:"ligue1",name:"لیگ یک فرانسه",icon:"🇫🇷"},
+{id:"iran",name:"لیگ برتر ایران",icon:"🇮🇷"},
+{id:"saudi",name:"لیگ عربستان",icon:"🇸🇦"},
+{id:"mls",name:"لیگ آمریکا MLS",icon:"🇺🇸"},
+{id:"portugal",name:"لیگ پرتغال",icon:"🇵🇹"}
+];
+
+function emptyData(){
+return {
+teams:{},
+stats:{},
+honours:{},
+news:[]
+};
+}
+
+let data;
+
+try{
+data={
+...emptyData(),
+...JSON.parse(localStorage.getItem("f88data")||"{}")
+};
+}catch(e){
+data=emptyData();
+}
+
+function save(){
+localStorage.setItem("f88data",JSON.stringify(data));
+}
+
+function escapeHTML(text){
+return String(text??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+function go(id){
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
+}
+
+// نمایش لیگ‌ها
+
+function renderLeagues(){
+
+document.getElementById("leagueList").innerHTML=
+leagues.map(l=>`
+<button class="league"
+onclick="selectLeague('${l.id}')">
+${l.icon}<br>
+<strong>${l.name}</strong>
+</button>
+`).join("");
+
+}
+
+// انتخاب لیگ
+
+let currentLeague=null;
+let currentTab="table";
+
+function selectLeague(id){
+
+currentLeague=id;
+
+let league=leagues.find(x=>x.id===id);
+
+document.getElementById("leagueTitle").textContent=
+league.name;
+
+showTab("table");
+
+go("leagueDetails");
+
+}
+
+function showTab(type){
+
+currentTab=type;
+
+let names={
+table:"جدول لیگ",
+goals:"گلزنان",
+assists:"پاس گل",
+keepers:"کلین‌شیت",
+yellow:"کارت زرد",
+red:"کارت قرمز"
+};
+
+if(!currentLeague){
+return;
+}
+
+if(type==="table"){
+
+let teams=data.teams[currentLeague]||[];
+
+if(!teams.length){
+document.getElementById("leagueContent").innerHTML=
+'<div class="empty">هنوز تیمی برای این لیگ ثبت نشده است.</div>';
+return;
+}
+
+let sorted=teams.slice().sort((a,b)=>
+(b.points??-1)-(a.points??-1)
+);
+
+document.getElementById("leagueContent").innerHTML=`
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>رتبه</th>
+<th>تیم</th>
+<th>بازی</th>
+<th>برد</th>
+<th>مساوی</th>
+<th>باخت</th>
+<th>گل زده</th>
+<th>گل خورده</th>
+<th>تفاضل</th>
+<th>امتیاز</th>
+</tr>
+</thead>
+<tbody>
+${sorted.map((t,i)=>`
+<tr>
+<td>${i+1}</td>
+<td>${escapeHTML(t.name)}</td>
+<td>${t.played??"—"}</td>
+<td>${t.wins??"—"}</td>
+<td>${t.draws??"—"}</td>
+<td>${t.losses??"—"}</td>
+<td>${t.gf??"—"}</td>
+<td>${t.ga??"—"}</td>
+<td>${t.gd??"—"}</td>
+<td>${t.points??"—"}</td>
+</tr>
+`).join("")}
+</tbody>
+</table>
+</div>
+`;
+
+}else{
+
+let list=data.stats[currentLeague]?.[type]||[];
+
+if(!list.length){
+document.getElementById("leagueContent").innerHTML=
+'<div class="empty">آمار تأییدشده‌ای ثبت نشده است.</div>';
+return;
+}
+
+document.getElementById("leagueContent").innerHTML=`
+<div class="table-wrap">
+<table>
+<tr>
+<th>رتبه</th>
+<th>بازیکن</th>
+<th>باشگاه</th>
+<th>${names[type]}</th>
+</tr>
+${list.slice().sort((a,b)=>b.value-a.value).map((p,i)=>`
+<tr>
+<td>${i+1}</td>
+<td>${escapeHTML(p.name)}</td>
+<td>${escapeHTML(p.club)}</td>
+<td>${p.value}</td>
+</tr>
+`).join("")}
+</table>
+</div>
+`;
+
+}
+
+}
+
+// افزودن باشگاه
+
+function addTeam(){
+
+let id=document.getElementById("teamLeague").value;
+let name=document.getElementById("teamName").value.trim();
+
+if(!name)return alert("نام باشگاه را وارد کن.");
+
+data.teams[id]=data.teams[id]||[];
+
+if(data.teams[id].some(t=>t.name===name)){
+return alert("این باشگاه قبلاً ثبت شده است.");
+}
+
+data.teams[id].push({name});
+
+save();
+
+document.getElementById("teamName").value="";
+
+refreshAll();
+
+alert("باشگاه اضافه شد.");
+
+}
+
+// ثبت افتخارات
+
+function saveHonours(){
+
+let value=document.getElementById("honourTeam").value;
+
+if(!value)return alert("ابتدا باشگاه اضافه کن.");
+
+let [id,name]=value.split("|");
+
+let domestic=document.getElementById("domestic").value;
+let international=document.getElementById("international").value;
+
+if(domestic===""||international===""){
+return alert("هر دو تعداد را وارد کن.");
+}
+
+data.honours[id]=data.honours[id]||{};
+
+data.honours[id][name]={
+domestic:Number(domestic),
+international:Number(international)
+};
+
+save();
+
+renderHonours();
+
+alert("افتخارات ذخیره شد.");
+
+}
+
+// نمایش افتخارات
+
+function renderHonours(){
+
+let filter=document.getElementById("honourLeague").value;
+let search=document.getElementById("honourSearch").value.toLowerCase();
+
+let output=[];
+
+leagues.forEach(l=>{
+
+if(filter!=="all"&&filter!==l.id)return;
+
+(data.teams[l.id]||[]).forEach(t=>{
+
+if(!t.name.toLowerCase().includes(search))return;
+
+let h=data.honours[l.id]?.[t.name]||{};
+
+let total=
+Number.isFinite(h.domestic)&&
+Number.isFinite(h.international)
+?h.domestic+h.international:null;
+
+output.push(`
+<div class="club">
+<h3>${escapeHTML(t.name)}</h3>
+<small>${l.icon} ${l.name}</small>
+<div class="numbers">
+<div>
+<strong>${h.domestic??"—"}</strong>
+<small>جام داخلی</small>
+</div>
+<div>
+<strong>${h.international??"—"}</strong>
+<small>جام بین‌المللی</small>
+</div>
+<div>
+<strong>${total??"—"}</strong>
+<small>مجموع</small>
+</div>
+</div>
+</div>
+`);
+
+});
+
+});
+
+document.getElementById("honourCards").innerHTML=
+output.join("")||'<div class="empty">باشگاهی ثبت نشده است.</div>';
+
+}
+
+// ثبت آمار بازیکن
+
+function addPlayer(){
+
+let id=document.getElementById("playerLeague").value;
+let type=document.getElementById("playerType").value;
+let name=document.getElementById("playerName").value.trim();
+let club=document.getElementById("playerClub").value.trim();
+let value=Number(document.getElementById("playerValue").value);
+
+if(!name||!club||!Number.isFinite(value)||value<0){
+return alert("اطلاعات را کامل وارد کن.");
+}
+
+data.stats[id]=data.stats[id]||{};
+data.stats[id][type]=data.stats[id][type]||[];
+
+data.stats[id][type].push({
+name,club,value
+});
+
+save();
+
+if(currentLeague===id)showTab(currentTab);
+
+alert("آمار بازیکن ثبت شد.");
+
+}
+
+// ثبت خبر
+
+function addNews(){
+
+let title=document.getElementById("newsTitle").value.trim();
+let body=document.getElementById("newsBody").value.trim();
+let cat=document.getElementById("newsCat").value;
+let source=document.getElementById("newsSource").value.trim();
+
+if(!title||!body){
+return alert("عنوان و متن خبر را وارد کن.");
+}
+
+data.news.push({
+title,
+body,
+cat,
+source,
+date:new Date().toLocaleDateString("fa-IR")
+});
+
+save();
+
+document.getElementById("newsTitle").value="";
+document.getElementById("newsBody").value="";
+document.getElementById("newsSource").value="";
+
+renderNews();
+
+alert("خبر ثبت شد.");
+
+}
+
+// نمایش خبرها
+
+function renderNews(){
+
+let search=document.getElementById("newsSearch").value.toLowerCase();
+let cat=document.getElementById("newsCategory").value;
+
+let list=data.news.filter(n=>
+(cat==="all"||n.cat===cat)&&
+(n.title+" "+n.body).toLowerCase().includes(search)
+);
+
+document.getElementById("newsList").innerHTML=
+list.length?
+list.slice().reverse().map(n=>`
+<div class="news">
+<small>${escapeHTML(n.cat)} | ${escapeHTML(n.date)}</small>
+<h3>${escapeHTML(n.title)}</h3>
+<p>${escapeHTML(n.body)}</p>
+${n.source?`<small>منبع: ${escapeHTML(n.source)}</small>`:""}
+</div>
+`).join("")
+:'<div class="empty">خبری ثبت نشده است.</div>';
+
+document.getElementById("newsCount").textContent=
+"تعداد خبرها: "+list.length+" از ظرفیت ۹۸ خبر";
+
+}
+
+// انتخاب باشگاه‌ها در فرم
+
+function refreshSelects(){
+
+let options=leagues.map(l=>
+`<option value="${l.id}">${l.name}</option>`
+).join("");
+
+document.getElementById("teamLeague").innerHTML=options;
+document.getElementById("playerLeague").innerHTML=options;
+
+document.getElementById("honourLeague").innerHTML=
+'<option value="all">تمام لیگ‌ها</option>'+options;
+
+let teams=[];
+
+leagues.forEach(l=>{
+(data.teams[l.id]||[]).forEach(t=>{
+teams.push(`<option value="${l.id}|${escapeHTML(t.name)}">${escapeHTML(t.name)} — ${l.name}</option>`);
+});
+});
+
+document.getElementById("honourTeam").innerHTML=
+teams.join("")||'<option value="">باشگاهی ثبت نشده</option>';
+
+}
+
+function refreshAll(){
+refreshSelects();
+renderLeagues();
+renderHonours();
+renderNews();
+if(currentLeague)showTab(currentTab);
+}
+
+function backup(){
+
+let blob=new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+
+let a=document.createElement("a");
+
+a.href=URL.createObjectURL(blob);
+a.download="football88-backup.json";
+a.click();
+
+URL.revokeObjectURL(a.href);
+
+}
+
+function resetData(){
+
+if(!confirm("اطلاعات ذخیره‌شده پاک شوند؟"))return;
+
+localStorage.removeItem("f88data");
+
+data=emptyData();
+
+refreshAll();
+
+}
+
+// شروع سایت
+
+refreshAll();
+
+</script>
+</body>
+  </html>
