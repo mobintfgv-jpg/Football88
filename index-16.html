@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="6e0JD8QYdNZKHvaNf6mcrZ-lXTB2VxPRIhFwwCAzIzM" />
+<title>FOOTBALL 88</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#080e1b;color:#fff}
+header{background:#101b30;padding:18px;border-bottom:2px solid #f4c542;position:sticky;top:0;z-index:10}
+.header-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:26px;font-weight:bold;color:#f4c542}
+.logo span{color:white}
+nav{display:flex;flex-wrap:wrap;gap:7px}
+button{border:1px solid #34445e;background:#1b2b46;color:white;padding:10px 14px;border-radius:8px;cursor:pointer;font-family:inherit}
+button:hover,.active{background:#f4c542;color:#111}
+main{max-width:1200px;margin:25px auto;padding:0 15px}
+.section{display:none}
+.section.show{display:block}
+.hero{background:linear-gradient(120deg,#17375c,#102139,#164a3b);border-radius:18px;padding:35px 25px;margin-bottom:25px;border:1px solid #34445e}
+.hero h1{font-size:32px}
+.gold{color:#f4c542}
+.green{color:#18c98b}
+.card{background:#111c30;border:1px solid #293852;border-radius:13px;padding:18px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.search{width:100%;padding:13px;border-radius:9px;background:#111c30;border:1px solid #34445e;color:white;font-family:inherit;margin:15px 0}
+.table-wrap{overflow-x:auto;border-radius:10px;margin-top:15px}
+table{width:100%;border-collapse:collapse;min-width:600px;text-align:center;background:#111c30}
+th{background:#203653;color:#f4c542;padding:13px 8px}
+td{padding:12px 8px;border-bottom:1px solid #293852}
+tr:hover td{background:#1b2b46}
+.team{text-align:right;font-weight:bold}
+.position{color:#f4c542;font-weight:bold}
+.notice{background:#302817;border:1px solid #78612a;color:#f6dfa0;border-radius:9px;padding:13px;line-height:2;margin-top:12px}
+.badge{display:inline-block;background:#183c34;color:#61e6b6;padding:5px 10px;border-radius:20px;font-size:12px}
+.source{color:#9aabc5;font-size:12px;line-height:2}
+.source a{color:#f4c542}
+footer{text-align:center;border-top:1px solid #293852;padding:30px;margin-top:45px;color:#9aabc5}
+.stat-buttons,.league-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+@media(max-width:600px){.hero h1{font-size:24px}.header-inner{justify-content:center}nav{justify-content:center}}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="header-inner">
+  <div class="logo">FOOTBALL <span>88</span></div>
+  <nav>
+   <button onclick="showPage('home')">خانه</button>
+   <button onclick="showPage('tables')">جدول لیگ‌ها</button>
+   <button onclick="showPage('stats')">آمار بازیکنان</button>
+   <button onclick="showPage('news')">اخبار</button>
+   <button onclick="showPage('clubs')">باشگاه‌ها</button>
+   <button onclick="showPage('about')">درباره ما</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section id="home" class="section show">
+ <div class="hero">
+  <h1>به <span class="gold">FOOTBALL 88</span> خوش آمدی</h1>
+  <p>اخبار، جدول لیگ‌ها، آمار بازیکنان و اطلاعات باشگاه‌های فوتبال در یک سایت فارسی.</p>
+  <button onclick="showPage('tables')">مشاهده جدول لیگ‌ها</button>
+  <button onclick="showPage('stats')">آمار بازیکنان</button>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>تعداد لیگ‌ها</h3><h1 class="gold">۹</h1></div>
+  <div class="card"><h3>فصل</h3><h1 class="gold">۲۰۲۶–۲۰۲۷</h1></div>
+  <div class="card"><h3>زبان سایت</h3><h1 class="gold">فارسی</h1></div>
+ </div>
+ <h2>لیگ‌های فوتبال</h2>
+ <div class="grid" id="homeLeagues"></div>
+</section>
+
+<section id="tables" class="section">
+ <h2>جدول لیگ‌ها</h2>
+ <div class="league-buttons" id="leagueButtons"></div>
+ <div id="tableContent"></div>
+</section>
+
+<section id="stats" class="section">
+ <h2>آمار بازیکنان</h2>
+ <p class="source">با انتخاب لیگ، آمار گلزنان، پاسورها و دروازه‌بان‌ها را مشاهده کن.</p>
+ <h3>انتخاب لیگ</h3>
+ <div class="league-buttons" id="statLeagueButtons"></div>
+ <h3>انتخاب نوع آمار</h3>
+ <div class="stat-buttons">
+  <button id="goalsBtn" onclick="setStat('goals')">⚽ گلزنان برتر</button>
+  <button id="assistsBtn" onclick="setStat('assists')">🎯 پاس گل</button>
+  <button id="cleanBtn" onclick="setStat('clean')">🧤 کلین‌شیت</button>
+ </div>
+ <div id="statContent"></div>
+</section>
+
+<section id="news" class="section">
+ <h2>اخبار فوتبال</h2>
+ <input class="search" id="newsSearch" placeholder="جست‌وجوی خبر..." oninput="renderNews()">
+ <div id="newsContent"></div>
+</section>
+
+<section id="clubs" class="section">
+ <h2>باشگاه‌های فوتبال</h2>
+ <input class="search" id="clubSearch" placeholder="نام باشگاه را جست‌وجو کن..." oninput="renderClubs()">
+ <div id="clubContent" class="grid"></div>
+</section>
+
+<section id="about" class="section">
+ <div class="card">
+  <h2>درباره FOOTBALL 88</h2>
+  <p>FOOTBALL 88 یک پروژه مستقل فوتبالی است که برای نمایش جدول لیگ‌ها، آمار بازیکنان، اخبار و اطلاعات باشگاه‌ها ساخته شده است.</p>
+  <p>این سایت شامل ۹ رقابت فوتبالی است.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">FOOTBALL 88</div>
+ <p>فوتبال، فراتر از ۹۰ دقیقه</p>
+ <p>© 2026 FOOTBALL 88</p>
+</footer>
+
+<script>
+const leagues={
+ epl:{name:"لیگ برتر انگلیس",teams:[
+  ["آرسنال",14,9,4,1,21,11,10,31],["منچسترسیتی",14,8,3,3,27,17,10,27],["لیورپول",14,7,4,3,21,15,6,25],["برایتون",14,7,3,4,26,10,16,24],["لیدز",14,6,5,3,19,12,7,23],["برنتفورد",14,5,7,2,26,13,13,22],["چلسی",14,7,1,6,27,24,3,22],["بورنموث",14,6,4,4,20,17,3,22],["هال‌سیتی",14,5,6,3,19,14,5,21],["تاتنهام",14,5,5,4,16,13,3,20],["استون‌ویلا",14,4,7,3,21,23,-2,19],["نیوکاسل",14,5,4,5,18,20,-2,19],["اورتون",14,4,6,4,16,19,-3,18],["کاونتری",14,5,0,9,16,27,-11,15],["ناتینگهام فارست",14,3,5,6,13,18,-5,14],["فولام",14,2,7,5,15,18,-3,13],["ایپسویچ",14,3,3,8,18,28,-10,12],["ساندرلند",14,3,3,8,10,21,-11,12],["منچستریونایتد",14,2,5,7,18,30,-12,11],["کریستال پالاس",14,2,2,10,18,35,-17,8]
+ ]},
+ laliga:{name:"لالیگا اسپانیا",teams:[
+  ["بارسلونا",16,15,0,1,62,18,44,45],["رئال مادرید",16,12,1,3,39,14,25,37],["اتلتیکومادرید",16,11,1,4,35,20,15,34],["رئال بتیس",15,9,3,3,27,22,5,30],["سویا",14,6,4,4,22,22,0,22],["رئال سوسیداد",16,7,1,8,26,34,-8,22],["ویارئال",15,6,3,6,24,20,4,21],["اتلتیک بیلبائو",14,5,5,4,20,16,4,20],["آلاوس",15,5,5,5,22,21,1,20],["اوساسونا",15,5,4,6,16,24,-8,19]
+ ]},
+ seriea:{name:"سری آ ایتالیا",teams:[
+  ["لاتزیو",13,11,2,0,30,10,20,35],["رم",13,10,3,0,40,11,29,33],["اینتر",13,10,2,1,36,17,19,32],["میلان",13,9,3,1,29,14,15,30],["کومو",13,9,2,2,23,10,13,29],["فروزینونه",13,7,2,4,28,20,8,23],["یوونتوس",13,6,3,4,19,15,4,21],["ناپولی",13,5,4,4,19,14,5,19],["بولونیا",13,5,4,4,17,15,2,19],["آتالانتا",13,5,3,5,23,25,-2,18]
+ ]},
+ bundes:{name:"بوندس‌لیگا آلمان",teams:[
+  ["بوروسیا دورتموند",11,7,3,1,18,9,9,24],["بایرن مونیخ",11,6,5,0,30,10,20,23],["فرایبورگ",11,7,2,2,23,12,11,23],["لایپزیگ",11,7,1,3,34,16,18,22],["بایرلورکوزن",11,7,1,3,26,18,8,22],["وردربرمن",11,5,4,2,24,18,6,19],["آینتراخت فرانکفورت",11,4,4,3,18,22,-4,16],["آگزبورگ",11,4,3,4,27,21,6,15],["اشتوتگارت",11,4,2,5,17,17,0,14],["کلن",11,3,4,4,16,15,1,13]
+ ]},
+ ligue1:{name:"لیگ یک فرانسه",teams:[
+  ["پاری‌سن‌ژرمن",12,9,2,1,27,12,15,29],["پاریس اف‌سی",12,7,2,3,21,11,10,23],["مارسی",12,7,0,5,26,17,9,21],["برست",12,6,3,3,20,12,8,21],["لیل",12,6,3,3,15,10,5,21],["نیس",12,6,2,4,21,16,5,20],["لیون",12,6,2,4,17,12,5,20],["موناکو",12,5,5,2,17,13,4,20],["لانس",12,5,2,5,23,18,5,17],["تولوز",12,4,5,3,19,17,2,17]
+ ]},
+ iran:{name:"لیگ برتر ایران",teams:[
+  ["سپاهان",15,9,3,3,31,13,18,30],["پرسپولیس",15,9,3,3,27,9,18,30],["استقلال تهران",13,7,6,0,17,6,11,27],["فولاد",15,6,8,1,14,8,6,26],["تراکتور",12,7,3,2,14,4,10,24],["آلومینیوم اراک",15,4,8,3,14,11,3,20],["فجر سپاسی",14,4,8,2,16,17,-1,20],["گل‌گهر",14,5,4,5,14,12,2,19],["چادرملو",15,4,7,4,15,22,-7,19],["خیبر خرم‌آباد",14,4,6,4,15,15,0,18]
+ ]},
+ ucl:{name:"لیگ قهرمانان اروپا",teams:[
+  ["رئال مادرید",5,5,0,0,18,8,10,15],["پاری‌سن‌ژرمن",5,4,1,0,22,7,15,13],["کومو",5,4,0,1,20,6,14,12],["بارسلونا",5,4,0,1,18,7,11,12],["لیورپول",5,4,0,1,17,10,7,12],["رئال بتیس",5,4,0,1,10,6,4,12],["آرسنال",5,3,2,0,9,4,5,11],["منچسترسیتی",5,3,1,1,14,9,5,10]
+ ]},
+ acl:{name:"لیگ قهرمانان آسیا",teams:[
+  ["الهلال",0,0,0,0,0,0,0,0],["تراکتور",0,0,0,0,0,0,0,0],["استقلال",0,0,0,0,0,0,0,0],["السد",0,0,0,0,0,0,0,0],["الاتحاد",0,0,0,0,0,0,0,0],["العین",0,0,0,0,0,0,0,0],["پاختاکور",0,0,0,0,0,0,0,0],["الوصل",0,0,0,0,0,0,0,0]
+ ]},
+ saudi:{name:"لیگ حرفه‌ای عربستان",teams:[
+  ["الهلال",13,12,0,1,38,10,28,36],["النصر",14,11,1,2,31,14,17,34],["القادسیه",14,10,1,3,34,13,21,31],["الاهلی",14,10,0,4,36,22,14,30],["الاتحاد",13,8,4,1,24,13,11,28],["نئوم",14,7,1,6,19,14,5,22],["الشباب",13,5,5,3,22,15,7,20],["الاتفاق",14,5,4,5,19,21,-2,19]
+ ]}
+};
+
+const playerStats={
+ epl:{goals:[["ارلینگ هالند","منچسترسیتی",12]],assists:[["ایوانیلسون","بورنموث",5],["فلوریان ویرتز","لیورپول",5]],clean:[]},
+ laliga:{goals:[["رافینیا","بارسلونا",21]],assists:[["لامین یامال","بارسلونا",11]],clean:[]},
+ seriea:{goals:[["دونیل مالن","رم",13]],assists:[["متیا زاکانی","لاتزیو",7]],clean:[]},
+ bundes:{goals:[["پاتریک شیک","بایرلورکوزن",13]],assists:[["هری کین","بایرن مونیخ",7]],clean:[]},
+ ligue1:{goals:[["استبان لپول","رن",11]],assists:[["فلوریان تووین","لانس",9]],clean:[]},
+ iran:{goals:[],assists:[],clean:[]},
+ ucl:{goals:[],assists:[],clean:[]},
+ acl:{goals:[],assists:[],clean:[]},
+ saudi:{goals:[],assists:[],clean:[]}
+};
+
+const news=[
+ {title:"آرسنال صدرنشین لیگ برتر انگلیس",date:"۷ دسامبر ۲۰۲۶",text:"در جدول ثبت‌شده این نسخه، آرسنال در جایگاه نخست قرار دارد.",source:"جدول لیگ"},
+ {title:"بارسلونا در صدر لالیگا",date:"۷ دسامبر ۲۰۲۶",text:"بارسلونا در جدول ثبت‌شده در رتبه اول قرار گرفته است.",source:"جدول لیگ"},
+ {title:"رقابت نزدیک در صدر لیگ ایران",date:"۷ دسامبر ۲۰۲۶",text:"سپاهان و پرسپولیس در جدول ثبت‌شده امتیاز برابری دارند.",source:"جدول لیگ"},
+ {title:"الهلال صدرنشین لیگ عربستان",date:"۷ دسامبر ۲۰۲۶",text:"الهلال در جدول ثبت‌شده در رتبه اول قرار دارد.",source:"جدول لیگ"}
+];
+
+const clubs=[
+ {name:"آرسنال",country:"انگلستان",league:"لیگ برتر انگلیس",honours:[["قهرمانی لیگ انگلیس",14],["جام حذفی انگلیس",14],["جام اتحادیه انگلیس",2],["سوپرجام انگلیس",18]]},
+ {name:"منچسترسیتی",country:"انگلستان",league:"لیگ برتر انگلیس",honours:[["قهرمانی لیگ انگلیس",10],["جام حذفی انگلیس",8],["جام اتحادیه انگلیس",9],["لیگ قهرمانان اروپا",1]]},
+ {name:"لیورپول",country:"انگلستان",league:"لیگ برتر انگلیس",honours:[["قهرمانی لیگ انگلیس",20],["جام حذفی انگلیس",8],["جام اتحادیه انگلیس",10],["لیگ قهرمانان اروپا",6]]},
+ {name:"بارسلونا",country:"اسپانیا",league:"لالیگا",honours:[["لالیگا",29],["جام حذفی اسپانیا",32],["لیگ قهرمانان اروپا",5]]},
+ {name:"رئال مادرید",country:"اسپانیا",league:"لالیگا",honours:[["لالیگا",36],["جام حذفی اسپانیا",20],["لیگ قهرمانان اروپا",15]]},
+ {name:"بایرن مونیخ",country:"آلمان",league:"بوندس‌لیگا",honours:[["قهرمانی آلمان",35],["جام حذفی آلمان",21],["لیگ قهرمانان اروپا",6]]},
+ {name:"اینتر",country:"ایتالیا",league:"سری آ",honours:[["سری آ",21],["جام حذفی ایتالیا",10],["لیگ قهرمانان اروپا",3]]},
+ {name:"پاری‌سن‌ژرمن",country:"فرانسه",league:"لیگ یک فرانسه",honours:[["لیگ یک فرانسه",14],["جام حذفی فرانسه",16],["لیگ قهرمانان اروپا",1]]},
+ {name:"سپاهان",country:"ایران",league:"لیگ برتر ایران",honours:[["لیگ برتر ایران",5],["جام حذفی ایران",5]]},
+ {name:"پرسپولیس",country:"ایران",league:"لیگ برتر ایران",honours:[["لیگ برتر ایران",16],["جام حذفی ایران",7]]},
+ {name:"الهلال",country:"عربستان",league:"لیگ عربستان",honours:[["لیگ عربستان",21],["جام پادشاهی عربستان",10],["لیگ قهرمانان آسیا",4]]}
+];
+
+function showPage(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("show"));
+ document.getElementById(id).classList.add("show");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="tables")renderTable();
+ if(id==="stats")renderPlayers();
+ if(id==="news")renderNews();
+ if(id==="clubs")renderClubs();
+}
+
+let selectedLeague="epl";
+function renderLeagueButtons(){
+ const box=document.getElementById("leagueButtons");box.innerHTML="";
+ Object.keys(leagues).forEach(key=>{
+  const b=document.createElement("button");b.textContent=leagues[key].name;
+  if(key===selectedLeague)b.classList.add("active");
+  b.onclick=()=>{selectedLeague=key;renderTable()};
+  box.appendChild(b);
+ });
+}
+function renderTable(){
+ renderLeagueButtons();const league=leagues[selectedLeague];
+ let html=`<div class="card"><h2>${league.name}</h2><span class="badge">جدول فصل ۲۰۲۶–۲۰۲۷</span><div class="table-wrap"><table><thead><tr><th>رتبه</th><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>`;
+ league.teams.forEach((t,i)=>{html+=`<tr><td class="position">${i+1}</td><td class="team">${t[0]}</td>${t.slice(1).map(v=>`<td>${v}</td>`).join("")}</tr>`});
+ html+=`</tbody></table></div><p class="source">توجه: جدول‌های این نسخه داده‌های واردشده در کد هستند و لزوماً زنده نیستند.</p></div>`;
+ document.getElementById("tableContent").innerHTML=html;
+}
+
+let selectedStatLeague="epl",selectedStat="goals";
+const statNames={goals:"گلزنان برتر",assists:"پاسورهای برتر",clean:"دروازه‌بان‌های برتر از نظر کلین‌شیت"};
+function renderStatLeagueButtons(){
+ const box=document.getElementById("statLeagueButtons");box.innerHTML="";
+ Object.keys(leagues).forEach(key=>{
+  const b=document.createElement("button");b.textContent=leagues[key].name;
+  if(key===selectedStatLeague)b.classList.add("active");
+  b.onclick=()=>{selectedStatLeague=key;renderPlayers()};
+  box.appendChild(b);
+ });
+}
+function setStat(stat){selectedStat=stat;renderPlayers()}
+function renderPlayers(){
+ renderStatLeagueButtons();
+ ["goals","assists","clean"].forEach(k=>document.getElementById(k+"Btn").classList.toggle("active",selectedStat===k));
+ const data=playerStats[selectedStatLeague][selectedStat]||[],leagueName=leagues[selectedStatLeague].name;
+ let html=`<div class="card"><h3>${statNames[selectedStat]} | ${leagueName}</h3><span class="badge">حداکثر ۵ بازیکن</span>`;
+ if(data.length>0){
+  html+=`<div class="table-wrap"><table><thead><tr><th>رتبه</th><th>بازیکن</th><th>باشگاه</th><th>${selectedStat==="goals"?"گل":selectedStat==="assists"?"پاس گل":"کلین‌شیت"}</th></tr></thead><tbody>`;
+  data.slice().sort((a,b)=>b[2]-a[2]).slice(0,5).forEach((p,i)=>{html+=`<tr><td class="position">${i+1}</td><td class="team">${p[0]}</td><td>${p[1]}</td><td class="gold"><b>${p[2]}</b></td></tr>`});
+  html+=`</tbody></table></div>`;
+  if(data.length<5)html+=`<div class="notice">فعلاً فقط ${data.length} رکورد در اطلاعات این نسخه وجود دارد. برای نمایش پنج نفر کامل، آمار تأییدشده بیشتری لازم است.</div>`;
+ }else html+=`<div class="notice">هنوز آمار تأییدشده‌ای برای این بخش از ${leagueName} در اطلاعات سایت ثبت نشده است. برای جلوگیری از نمایش اطلاعات ساختگی، جدول خالی نگه داشته شده است.</div>`;
+ html+=`<p class="source">آمار این بخش از داده‌های ثبت‌شده در سایت خوانده می‌شود.</p></div>`;
+ document.getElementById("statContent").innerHTML=html;
+}
+
+function renderNews(){
+ const q=(document.getElementById("newsSearch").value||"").toLowerCase();
+ const list=news.filter(n=>(n.title+n.text).toLowerCase().includes(q));
+ document.getElementById("newsContent").innerHTML=list.length?list.map(n=>`<div class="card"><span class="gold">${n.date}</span><h3>${n.title}</h3><p>${n.text}</p><p class="source">منبع: ${n.source}</p></div>`).join(""):`<div class="notice">خبری پیدا نشد.</div>`;
+}
+
+function renderClubs(){
+ const q=(document.getElementById("clubSearch").value||"").toLowerCase();
+ const list=clubs.filter(c=>(c.name+c.country+c.league).toLowerCase().includes(q));
+ document.getElementById("clubContent").innerHTML=list.length?list.map(c=>`<div class="card"><h3>${c.name}</h3><p>کشور: ${c.country}</p><p>لیگ: ${c.league}</p><h4 class="gold">🏆 افتخارات</h4><div class="table-wrap"><table style="min-width:250px"><thead><tr><th>جام</th><th>تعداد</th></tr></thead><tbody>${c.honours.map(h=>`<tr><td>${h[0]}</td><td class="gold">${h[1]}</td></tr>`).join("")}</tbody></table></div></div>`).join(""):`<div class="notice">باشگاهی پیدا نشد.</div>`;
+}
+
+function renderHomeLeagues(){
+ document.getElementById("homeLeagues").innerHTML=Object.keys(leagues).map(key=>`<div class="card"><h3>${leagues[key].name}</h3><p>${leagues[key].teams.length} تیم در داده‌های این نسخه ثبت شده است.</p><button onclick="selectedLeague='${key}';showPage('tables')">مشاهده جدول</button></div>`).join("");
+}
+
+renderHomeLeagues();renderTable();renderPlayers();renderNews();renderClubs();
+</script>
+</body>
+</html>
