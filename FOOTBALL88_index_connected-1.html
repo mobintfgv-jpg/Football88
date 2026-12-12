@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>FOOTBALL 88 | مرجع آمار فوتبال</title>
+<style>
+:root{--bg:#08111f;--panel:#111f33;--panel2:#172943;--line:#29415f;--gold:#f2c94c;--green:#19c58a;--muted:#a9bad0;--white:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{position:sticky;top:0;z-index:10;background:#0d1a2b;border-bottom:1px solid var(--line);padding:12px}
+.head{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:1px}.logo span{color:white}
+nav{display:flex;gap:7px;flex-wrap:wrap}button,select,input{font:inherit}
+button{border:1px solid var(--line);background:var(--panel2);color:white;padding:9px 13px;border-radius:9px;cursor:pointer}
+button:hover,button.active{background:var(--gold);color:#101827;border-color:var(--gold)}
+main{max-width:1250px;margin:22px auto;padding:0 14px}.page{display:none}.page.active{display:block}
+.hero{padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#15385b,#10243c 60%,#124735);margin-bottom:18px}
+h1{font-size:clamp(25px,4vw,39px);margin:0 0 8px}.gold{color:var(--gold)}.muted,.small{color:var(--muted)}.small{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:15px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px}
+.stat{font-size:27px;color:var(--gold);font-weight:bold}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}
+input,select{background:#0d1a2b;border:1px solid var(--line);border-radius:9px;color:white;padding:11px;min-width:190px}
+select option{background:#0d1a2b}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:690px;text-align:center;background:#0e1b2d}
+th{background:#203653;color:var(--gold);position:sticky;top:0}td,th{padding:10px 8px;border-bottom:1px solid #263a55}
+tr:hover td{background:#172943}.team{text-align:right;font-weight:bold}.rank{color:var(--gold);font-weight:bold}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#183c34;color:#75e8bf;font-size:12px;margin:3px}
+.notice{padding:13px;border-radius:10px;background:#302817;border:1px solid #78612a;color:#f5dfa1;margin:12px 0}
+.error{background:#351c24;border-color:#743746;color:#ffc1ca}
+.status{color:var(--muted);font-size:13px;margin:8px 0}
+.gridleagues{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.league{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer;text-align:right}
+.league:hover{border-color:var(--gold)}.league strong{display:block}
+footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);margin-top:40px}
+@media(max-width:650px){.head{justify-content:center}nav{justify-content:center}nav button{font-size:12px;padding:8px}.hero{padding:20px}}
+</style></head>
+<body>
+<header><div class="head"><div class="logo">FOOTBALL <span>88</span></div><nav>
+<button class="active" data-page="home">خانه</button><button data-page="leagues">همه رقابت‌ها</button><button data-page="tables">جدول‌ها</button><button data-page="matches">مسابقات</button><button data-page="stats">آمار بازیکنان</button><button data-page="news">اخبار</button>
+</nav></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><h1>مرجع فوتبال، <span class="gold">بدون مرز</span></h1><p>تمام لیگ‌ها و جام‌های موجود در فهرست SportAPI، همراه با جدول‌ها، مسابقات و آمار قابل‌دسترسی.</p><button onclick="go('leagues')">دیدن همه رقابت‌ها</button></div>
+ <div class="cards"><div class="card"><div>رقابت‌های فهرست‌شده</div><div class="stat" id="leagueCount">—</div></div><div class="card"><div>کشورها و مناطق</div><div class="stat" id="countryCount">—</div></div><div class="card"><div>وضعیت اتصال</div><div class="stat" id="connection">در انتظار</div></div></div>
+ <div class="card"><h2>مسابقات امروز</h2><div id="homeMatches" class="status">در حال دریافت…</div></div>
+ <div class="card"><h2>رقابت‌های پرطرفدار</h2><div id="featured" class="gridleagues"></div></div>
+</section>
+<section id="leagues" class="page"><h2>تمام لیگ‌ها و جام‌ها</h2><p class="muted">فهرست رقابت‌ها از مسیر /api/leagues دریافت می‌شود؛ همهٔ رقابت‌ها الزاماً جدول رده‌بندی ندارند.</p><div class="controls"><input id="leagueSearch" placeholder="جست‌وجوی لیگ، جام یا کشور…"><select id="countryFilter"><option value="">همه کشورها و مناطق</option></select></div><div id="leagueStatus" class="status">در حال بارگذاری فهرست…</div><div id="leagueList"></div></section>
+<section id="tables" class="page"><h2>جدول رده‌بندی</h2><div class="controls"><input id="tableSearch" list="leagueOptions" placeholder="نام لیگ یا شناسه را وارد کن"><datalist id="leagueOptions"></datalist><button id="loadTable">نمایش جدول</button></div><div id="tableStatus" class="status">ابتدا یک رقابت را انتخاب کن.</div><div id="tableContent"></div></section>
+<section id="matches" class="page"><h2>برنامه و نتایج مسابقات</h2><div class="controls"><input type="date" id="matchDate"><button id="loadMatches">نمایش مسابقات</button></div><div id="matchStatus" class="status"></div><div id="matchContent"></div></section>
+<section id="stats" class="page"><h2>آمار بازیکنان</h2><div class="controls"><input id="statsLeague" list="leagueOptions" placeholder="نام لیگ یا شناسه"><select id="statType"><option value="topscorers">گلزنان برتر</option><option value="topassists">پاس گل</option><option value="topcards">کارت‌ها</option></select><button id="loadStats">نمایش آمار</button></div><div id="statsStatus" class="status">رقابت را انتخاب کن. گلزنان، پاس گل و کارت‌ها در صورت ارائه API نمایش داده می‌شوند.</div><div id="statsContent"></div></section>
+<section id="news" class="page"><h2>اخبار و حواشی فوتبال</h2><div class="notice">SportAPI داده‌های خبری ارائه نمی‌کند؛ بنابراین برای جلوگیری از نمایش خبر ساختگی، این بخش تا اتصال منبع خبری معتبر خالی از خبر جعلی می‌ماند. اتصال خبرگزاری باید جداگانه انجام شود.</div></section>
+</main><footer><div class="logo">FOOTBALL 88</div><div>فوتبال، فراتر از ۹۰ دقیقه</div><div class="small">آمار از SportAPI؛ نبود داده به معنی صفر بودن آمار نیست.</div></footer>
+<script>
+const WORKER_URL = "https://lucky-fire-b1ee.workers.dev";
+let allLeagues=[],countries=[];
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='matches'&&!$('matchDate').value)loadMatches();}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+async function api(path){if(WORKER_URL.includes('آدرس-Worker'))throw new Error('آدرس Worker هنوز در فایل index.html وارد نشده است.');const r=await fetch(WORKER_URL.replace(/\/$/,'')+path);let j;try{j=await r.json()}catch{throw new Error('پاسخ سرور قابل‌خواندن نیست.')}if(!r.ok||j.success===false)throw new Error(j.error||('خطای سرور: '+r.status));return j;}
+function escapeHtml(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function flatLeagues(payload){const d=payload.data||[];if(d.length&&Array.isArray(d[0].leagues))return d.flatMap(c=>(c.leagues||[]).map(l=>({...l,country:c.country||l.country||c.geo||'نامشخص'})));return d;}
+async function init(){try{const j=await api('/leagues');allLeagues=flatLeagues(j);countries=[...new Set(allLeagues.map(x=>x.country||x.zone||'نامشخص'))].sort();$('leagueCount').textContent=allLeagues.length;$('countryCount').textContent=countries.length;$('connection').textContent='متصل';$('connection').style.fontSize='22px';renderLeagues();fillOptions();renderFeatured();await loadMatches(true);}catch(e){$('connection').textContent='قطع';$('leagueStatus').innerHTML='<div class="notice error">'+escapeHtml(e.message)+'</div>'; $('homeMatches').textContent=e.message;}}
+function fillOptions(){const opts=allLeagues.map(l=>`<option value="${escapeHtml(l.name)}">${escapeHtml(l.id)} — ${escapeHtml(l.country||l.zone||'')}</option>`).join('');$('leagueOptions').innerHTML=opts;$('countryFilter').innerHTML='<option value="">همه کشورها و مناطق</option>'+countries.map(c=>`<option>${escapeHtml(c)}</option>`).join('');}
+function renderFeatured(){const wanted=['Premier League','Spanish La Liga','German Bundesliga','Italian Serie A','French Ligue 1','UEFA Champions League'];$('featured').innerHTML=allLeagues.filter(l=>wanted.includes(l.name)).map(l=>leagueCard(l)).join('')||'—';}
+function leagueCard(l){return `<button class="league" onclick="chooseLeague(${Number(l.id)})"><strong>${escapeHtml(l.name)}</strong><span class="small">${escapeHtml(l.country||l.zone||'')} · شناسه ${l.id}</span><br><span class="pill">${l.has_standings?'جدول دارد':'جدول نامشخص'}</span><span class="pill">${l.has_fixtures?'مسابقه دارد':'مسابقه نامشخص'}</span></button>`;}
+function renderLeagues(){const q=$('leagueSearch').value.toLowerCase(),country=$('countryFilter').value;const filtered=allLeagues.filter(l=>(!country||(l.country||l.zone)===country)&&(`${l.name} ${l.country||''} ${l.id}`).toLowerCase().includes(q));const groups={};filtered.forEach(l=>{const c=l.country||l.zone||'سایر';(groups[c]??=[]).push(l)});$('leagueStatus').textContent=`${filtered.length} رقابت از ${allLeagues.length} رقابت`; $('leagueList').innerHTML=Object.entries(groups).map(([c,ls])=>`<div class="card"><h3>${escapeHtml(c)} <span class="pill">${ls.length}</span></h3><div class="gridleagues">${ls.map(leagueCard).join('')}</div></div>`).join('')||'<div class="notice">موردی پیدا نشد.</div>';}
+$('leagueSearch').oninput=renderLeagues;$('countryFilter').onchange=renderLeagues;
+function chooseLeague(id){const l=allLeagues.find(x=>Number(x.id)===Number(id));if(!l)return;$('tableSearch').value=l.name;$('statsLeague').value=l.name;go('tables');loadTable();}
+function resolveId(v){const q=String(v||'').trim().toLowerCase();const l=allLeagues.find(x=>String(x.id)===q||String(x.name).toLowerCase()===q);return l?.id||(/^\d+$/.test(q)?q:null);}
+$('loadTable').onclick=loadTable;
+async function loadTable(){const id=resolveId($('tableSearch').value);if(!id){$('tableStatus').textContent='نام یا شناسه معتبر لیگ را وارد کن.';return;} $('tableStatus').textContent='در حال دریافت جدول…';$('tableContent').innerHTML='';try{const j=await api('/standings/'+id);const rows=j.data||[];let groups=j.groups||[];let html=`<div class="card"><h3>${escapeHtml(j.league?.name||'جدول لیگ')} · فصل ${escapeHtml(j.season||'—')}</h3>`;if(rows.length)html+=standingsTable(rows);if(groups.length)html+=groups.map(g=>`<h3>${escapeHtml(g.name||g.group||'گروه')}</h3>${standingsTable(g.table||g.data||[])}`).join('');if(!rows.length&&!groups.length)html+='<div class="notice">برای این رقابت جدول رده‌بندی در API موجود نیست؛ ممکن است جام حذفی یا رقابت بدون جدول باشد.</div>';html+='</div>';$('tableContent').innerHTML=html;$('tableStatus').textContent='داده دریافت شد.';}catch(e){$('tableStatus').innerHTML='<span class="error">'+escapeHtml(e.message)+'</span>';}}
+function standingsTable(rows){if(!rows.length)return '<p class="muted">جدول این گروه در دسترس نیست.</p>';return `<div class="tablewrap"><table><thead><tr><th>رتبه</th><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="rank">${r.position??i+1}</td><td class="team">${escapeHtml(r.team?.name||r.team_name||'—')}</td><td>${r.played??'—'}</td><td>${r.won??'—'}</td><td>${r.draw??'—'}</td><td>${r.lost??'—'}</td><td>${r.goals_for??'—'}</td><td>${r.goals_against??'—'}</td><td>${r.goal_difference??'—'}</td><td class="gold">${r.points??'—'}</td></tr>`).join('')}</tbody></table></div>`;}
+$('loadMatches').onclick=()=>loadMatches(false);
+function localDate(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+async function loadMatches(silent=false){const date=$('matchDate').value||localDate();$('matchDate').value=date;if(!silent)$('matchStatus').textContent='در حال دریافت مسابقات…';try{const j=await api('/fixtures/date/'+date);const rows=j.data||[];$('matchStatus').textContent=`${date} · ${rows.length} مسابقه`;$('matchContent').innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>ساعت</th><th>رقابت</th><th>میزبان</th><th>نتیجه</th><th>میهمان</th><th>وضعیت</th></tr></thead><tbody>${rows.map(m=>`<tr><td>${escapeHtml((m.datetime||'').slice(11,16)||'—')}</td><td>${escapeHtml(m.league_name)}</td><td class="team">${escapeHtml(m.home_team)}</td><td class="gold">${m.home_score??'–'} : ${m.away_score??'–'}</td><td class="team">${escapeHtml(m.away_team)}</td><td>${escapeHtml(m.minute?m.minute+"'":m.status)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="notice">برای این تاریخ مسابقه‌ای در خروجی API ثبت نشده است.</div>';if(silent)$('homeMatches').textContent=`${rows.length} مسابقه در ${date}`;}catch(e){$('matchStatus').textContent=e.message;$('homeMatches').textContent=e.message;}}
+$('loadStats').onclick=loadStats;
+async function loadStats(){const id=resolveId($('statsLeague').value),type=$('statType').value;if(!id){$('statsStatus').textContent='ابتدا نام یا شناسه رقابت را وارد کن.';return;}$('statsStatus').textContent='در حال دریافت آمار…';$('statsContent').innerHTML='';try{const j=await api(`/leagues/${id}/${type}?limit=20`),rows=j.data||[];if(!rows.length){$('statsContent').innerHTML='<div class="notice">آمار این نوع برای این رقابت در دسترس نیست.</div>';}else{const cols=type==='topscorers'?[['بازیکن','player_name'],['باشگاه','team_name'],['گل','goals']]:type==='topassists'?[['بازیکن','player_name'],['باشگاه','team_name'],['پاس گل','assists']]:[['بازیکن','player_name'],['باشگاه','team_name'],['زرد','yellow_cards'],['قرمز','red_cards'],['مجموع','total_cards']];$('statsContent').innerHTML=`<div class="tablewrap"><table><thead><tr><th>رتبه</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="rank">${r.rank??i+1}</td>${cols.map(c=>`<td>${escapeHtml(r[c[1]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}$('statsStatus').textContent=`داده دریافت شد · ${j.season_from||''}`;}catch(e){$('statsStatus').textContent=e.message;}}
+init();
+</script></body></html>
